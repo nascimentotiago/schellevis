@@ -33,7 +33,7 @@
             background:linear-gradient(to bottom, rgb(127,126,120) 0%, rgb(153,153,149) 22%, rgb(185,183,180) 45%,
             rgb(205,203,200) 60%, rgb(221,220,216) 75%, rgb(228,226,224) 90%, rgb(228,227,225) 100%); }
   .tile3d canvas { display:block; width:100%; height:100%; }
-  #tile3d canvas, #tile3d_v2 canvas, #tile3d_v3 canvas { filter: contrast(0.79) brightness(1.14); }   /* tone-match the live bench to the Cycles tiles (fitted per face) */
+  #tile3d canvas, #tile3d_v2 canvas, #tile3d_v3 canvas, #tile3d_v4 canvas { filter: contrast(0.79) brightness(1.14); }   /* tone-match the live bench to the Cycles tiles (fitted per face) */
   figcaption { padding:16px 2px 0; }
   .name { font-size:17px; font-weight:500; }
   .meta { font-size:14px; color:#78786f; margin-top:4px; }
@@ -51,12 +51,25 @@
   .lb { position:fixed; inset:0; z-index:50; background:#EDEDEB; opacity:0; pointer-events:none; transition:opacity .2s ease; }
   .lb.open { opacity:1; pointer-events:auto; }
   .lb-scroll { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:32px 32px 60px; overflow:hidden; }
-  .lb-img { display:block; max-width:100%; max-height:100%; border-radius:18px; cursor:zoom-in; user-select:none; -webkit-user-drag:none; }
+  .lb-img { display:block; max-width:min(100%, calc(100vw - 64px)); max-height:calc(100vh - 92px); width:auto; height:auto; border-radius:18px; cursor:zoom-in; user-select:none; -webkit-user-drag:none; }
   .lb.zoom .lb-scroll { display:block; padding:0; overflow:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .lb.zoom .lb-scroll::-webkit-scrollbar { display:none; }
   .lb.zoom .lb-img { max-width:none; max-height:none; border-radius:0; cursor:zoom-out; }   /* zoom-out cursor: the next click closes */
   .lb-dots { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); z-index:2; display:flex; gap:9px; padding:7px 10px; border-radius:999px;
              background:rgba(255,255,255,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  /* client swatch laid over the kubus on hover (tile and overlay); position fitted to the V4 kubus framing */
+  .peek { position:absolute; left:12.2%; top:25%; width:27.3%; aspect-ratio:1; border-radius:7%; overflow:hidden; pointer-events:none; z-index:1;
+          opacity:0; transition:opacity .25s ease; box-shadow:0 10px 30px rgba(0,0,0,.10); }
+  .peek img { position:absolute; inset:0; width:100%; height:100%; border-radius:0; opacity:0; transition:opacity .25s ease; }
+  .peek img.on { opacity:1; }
+  .swapstack:hover .peek, .lb-img:hover + .lb-peek { opacity:1; transform:none; }
+  @media (hover:none) { .peek { opacity:1; transform:none; } }
+  .lb.zoom .lb-peek { display:none; }
+  .lb-peek { left:0; top:0; width:0; }
+  .lb-close { position:absolute; top:18px; right:18px; z-index:3; width:40px; height:40px; border:0; padding:0; border-radius:50%;
+              background:transparent; cursor:pointer; display:grid; place-items:center; transition:background .15s; }
+  .lb-close:hover { background:rgba(40,40,38,.08); }
+  .lb-close svg { width:18px; height:18px; stroke:#111; stroke-width:1.8; stroke-linecap:round; }
   .lb-dot { width:9px; height:9px; border-radius:50%; border:0; padding:0; background:#282826; opacity:.25; cursor:pointer; transition:opacity .15s; }
   .lb-dot.on { opacity:.85; }
   @media (max-width:900px) { .grid { grid-template-columns:repeat(2, 1fr); gap:20px; } .wrap { padding:40px 20px 64px; } .stage { aspect-ratio:4/5; } }
@@ -65,18 +78,20 @@
   .vswitch { display:flex; gap:2px; padding:3px; border-radius:999px; background:rgba(40,40,38,.07); }
   .vswitch button { border:0; background:transparent; font:500 13px/1 Inter, system-ui, sans-serif; color:#282826; padding:8px 14px; border-radius:999px; cursor:pointer; opacity:.55; transition:background .15s, opacity .15s; }
   .vswitch button.on { background:#fff; opacity:1; box-shadow:0 1px 2px rgba(0,0,0,.08); }
-  body[data-v="2"], body[data-v="3"] { background:#fff; }
+  body[data-v="2"], body[data-v="3"], body[data-v="4"] { background:#fff; }
+  body[data-v="4"] .stage { background:#F4F6F9; }
+  .grid[data-v="4"] .zoomtile, .grid[data-v="4"] .swapstack, .grid[data-v="4"] .tile3d { background:#F4F6F9; }
   body[data-v="3"] .stage { background:#F4F6F9; }
   .grid[data-v="3"] .zoomtile, .grid[data-v="3"] .swapstack, .grid[data-v="3"] .tile3d { background:#F4F6F9; }
   body[data-v="2"] .stage { background:#F2EFEA; }
-  body[data-v="1"] .grid:not([data-v="1"]), body[data-v="2"] .grid:not([data-v="2"]), body[data-v="3"] .grid:not([data-v="3"]) { display:none; }
+  body[data-v="1"] .grid:not([data-v="1"]), body[data-v="2"] .grid:not([data-v="2"]), body[data-v="3"] .grid:not([data-v="3"]), body[data-v="4"] .grid:not([data-v="4"]) { display:none; }
   .grid[data-v="2"] .zoomtile, .grid[data-v="2"] .swapstack, .grid[data-v="2"] .tile3d { background:#F2EFEA; }
 </style>
 </head>
 <body data-v="2">
 <div class="wrap">
   <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis">
-    <div class="vswitch" role="radiogroup" aria-label="Versie"><button data-v="1">V1</button><button data-v="2">V2</button><button data-v="3">V3</button></div></header>
+    <div class="vswitch" role="radiogroup" aria-label="Versie"><button data-v="1">V1</button><button data-v="2">V2</button><button data-v="3">V3</button><button data-v="4">V4</button></div></header>
 
   <div class="grid" data-v="1">
     <figure><div class="zoomtile" style="--t:translate(-24.55%,-88.44%) scale(2.597)" data-hires="img/hires/zit100_sokkel_full.jpg img/hires/zit100_sokkel_detail.jpg"><img class="full" src="img/zit100_sokkel_full.jpg" alt="Zitelement op sokkel"><img class="detail" src="img/zit100_sokkel_detail.jpg" alt="Zitelement op sokkel, detail"><div class="swatches variants" role="radiogroup" aria-label="Variant"><button class="vt on" data-name="Zitelement op sokkel" data-meta="Scherpe randen · 100×60×40 + 90×50×15 cm · 520 + 151 kg" data-full="img/zit100_sokkel_full.jpg" data-detail="img/zit100_sokkel_detail.jpg" data-hires="img/hires/zit100_sokkel_full.jpg img/hires/zit100_sokkel_detail.jpg">Scherp</button><button class="vt" data-name="Zitelement op sokkel" data-meta="Afgeronde randen · 100×60×40 + 90×50×15 cm · 520 + 151 kg" data-full="img/zit100_sokkel_round_full.jpg" data-detail="img/zit100_sokkel_round_detail.jpg" data-hires="img/hires/zit100_sokkel_round_full.jpg img/hires/zit100_sokkel_round_detail.jpg">Rond</button><button class="vt" data-name="Zitelement" data-meta="Afgeronde randen · 100×60×40 cm · 520 kg" data-full="img/zit100_round_floor_full.jpg" data-detail="img/zit100_round_floor_detail.jpg" data-hires="img/hires/zit100_round_floor_full.jpg img/hires/zit100_round_floor_detail.jpg">Grond</button></div></div><figcaption><div class="name">Zitelement op sokkel</div><div class="meta">Scherpe randen · 100×60×40 + 90×50×15 cm · 520 + 151 kg</div></figcaption></figure>
@@ -157,12 +172,40 @@
     <figure><div class="tile3d" id="tile3d_v3" aria-label="Zitelement 200x60x40"></div><figcaption><div class="name">Zitelement</div><div class="meta">200×60×40 cm · 1040 kg</div></figcaption></figure>
   </div>
 
+  <div class="grid" data-v="4">
+    <figure><div class="zoomtile" style="--t:translate(-18.99%,-96.10%) scale(2.597)" data-hires="img/hires/tegel100_persp_full_v4.jpg?v=1201c img/hires/tegel100_persp_detail_v4.jpg?v=1201c img/hires/tegel100_photo_compare_v4.jpg?v=1201c" data-thumbs="img/tegel100_persp_full_v4.jpg?v=1201c img/tegel100_persp_detail_v4.jpg?v=1201c img/tegel100_photo_compare_v4.jpg?v=1201c"><img class="full" src="img/tegel100_persp_full_v4.jpg?v=1201c" alt="Grootformaat tegel 100x100x12"><img class="detail" src="img/tegel100_persp_detail_v4.jpg?v=1201c" alt="Grootformaat tegel 100x100x12, detail"></div><figcaption><div class="name">Grootformaat tegel</div><div class="meta">Geen vellingkant · 100×100×12 cm · 267 kg</div></figcaption></figure>
+    <figure><div class="zoomtile" style="--t:translate(-36.36%,-88.30%) scale(2.597)" data-hires="img/hires/zit100_floor_persp_full_v4.jpg img/hires/zit100_floor_persp_detail_v4.jpg img/hires/zit100_photo_compare_v4.jpg"><img class="full" src="img/zit100_floor_persp_full_v4.jpg" alt="Zitelement"><img class="detail" src="img/zit100_floor_persp_detail_v4.jpg" alt="Zitelement, detail"><div class="swatches variants" role="radiogroup" aria-label="Variant"><button class="vt on" data-name="Zitelement" data-meta="Afgeronde randen · 100×60×40 cm · 520 kg" data-t="translate(-36.36%,-88.30%) scale(2.597)" data-full="img/zit100_floor_persp_full_v4.jpg" data-detail="img/zit100_floor_persp_detail_v4.jpg" data-hires="img/hires/zit100_floor_persp_full_v4.jpg img/hires/zit100_floor_persp_detail_v4.jpg img/hires/zit100_photo_compare_v4.jpg">Grond</button><button class="vt" data-name="Zitelement" data-meta="Scherpe randen · 100×60×40 cm · 520 kg" data-t="translate(-36.36%,-88.30%) scale(2.597)" data-full="img/zit100_floor_sharp_persp_full_v4.jpg" data-detail="img/zit100_floor_sharp_persp_detail_v4.jpg" data-hires="img/hires/zit100_floor_sharp_persp_full_v4.jpg img/hires/zit100_floor_sharp_persp_detail_v4.jpg">Scherp</button><button class="vt" data-name="Zitelement op sokkel" data-meta="Afgeronde randen · 100×60×40 + 90×50×15 cm · 520 + 151 kg" data-t="translate(-33.76%,-83.10%) scale(2.597)" data-full="img/zit100_persp_full_v4.jpg" data-detail="img/zit100_persp_detail_v4.jpg" data-hires="img/hires/zit100_persp_full_v4.jpg img/hires/zit100_persp_detail_v4.jpg">Sokkel</button></div></div><figcaption><div class="name">Zitelement</div><div class="meta">Afgeronde randen · 100×60×40 cm · 520 kg</div></figcaption></figure>
+    <figure class="colortile">
+      <div class="swapstack" data-swatches="img/swatch_grijs.jpg img/swatch_antraciet.jpg img/swatch_carbon.jpg img/swatch_creme.jpg img/swatch_roodbruin.jpg img/swatch_taupe.jpg" data-hires="img/hires/kubus_persp_grijs_v4.jpg img/hires/kubus_persp_antraciet_v4.jpg img/hires/kubus_persp_carbon_v4.jpg img/hires/kubus_persp_creme_v4.jpg img/hires/kubus_persp_roodbruin_v4.jpg img/hires/kubus_persp_taupe_v4.jpg">
+        <img class="on" data-c="grijs" src="img/kubus_persp_grijs_v4.jpg" alt="Kubus 50x50x50, grijs">
+        <img data-c="antraciet" src="img/kubus_persp_antraciet_v4.jpg" alt="Kubus 50x50x50, antraciet">
+        <img data-c="carbon" src="img/kubus_persp_carbon_v4.jpg" alt="Kubus 50x50x50, carbon">
+        <img data-c="creme" src="img/kubus_persp_creme_v4.jpg" alt="Kubus 50x50x50, crème">
+        <img data-c="roodbruin" src="img/kubus_persp_roodbruin_v4.jpg" alt="Kubus 50x50x50, roodbruin">
+        <img data-c="taupe" src="img/kubus_persp_taupe_v4.jpg" alt="Kubus 50x50x50, taupe">
+        <div class="swatches" role="radiogroup" aria-label="Kleur">
+          <button class="sw on" data-c="grijs" data-n="Grijs" style="--c:#a6a2a0" aria-label="Grijs"></button>
+          <button class="sw" data-c="antraciet" data-n="Antraciet" style="--c:#6a6969" aria-label="Antraciet"></button>
+          <button class="sw" data-c="carbon" data-n="Carbon" style="--c:#4f4f4f" aria-label="Carbon"></button>
+          <button class="sw" data-c="creme" data-n="Crème" style="--c:#ddd2c8" aria-label="Crème"></button>
+          <button class="sw" data-c="roodbruin" data-n="Roodbruin" style="--c:#7a5247" aria-label="Roodbruin"></button>
+          <button class="sw" data-c="taupe" data-n="Taupe" style="--c:#605652" aria-label="Taupe"></button>
+        </div>
+      </div>
+      <figcaption><div class="name">Kubus</div><div class="meta"><span class="cname">Grijs</span> · 50×50×50 cm · 280 kg</div></figcaption>
+    </figure>
+    <figure><div class="zoomtile" style="--t:translate(-86.67%,-100.00%) scale(3.333)" data-hires="img/hires/rond60_persp_full_v4.jpg img/hires/rond60_persp_detail_v4.jpg"><img class="full" src="img/rond60_persp_full_v4.jpg" alt="Rond zitelement 60"><img class="detail" src="img/rond60_persp_detail_v4.jpg" alt="Rond zitelement 60, detail"></div><figcaption><div class="name">Rond zitelement</div><div class="meta">Ø60×40 cm</div></figcaption></figure>
+    <figure><div class="zoomtile" data-hires="img/hires/curve200_persp_v3.jpg" data-thumbs="img/curve200_persp_v3.jpg"><img class="full" src="img/curve200_persp_v3.jpg" alt="Curve bank"><img class="detail" src="img/curve200_situ.jpg" alt="Curve bank in een tuin"></div><figcaption><div class="name">Curve bank</div><div class="meta">200×60×47,3 cm</div></figcaption></figure>
+    <figure><div class="tile3d" id="tile3d_v4" aria-label="Zitelement 200x60x40"></div><figcaption><div class="name">Zitelement</div><div class="meta">200×60×40 cm · 1040 kg</div></figcaption></figure>
+  </div>
+
 </div>
 <div class="stage" id="stage"><div class="loading" id="loading">3D-model laden…</div></div>
 
 <div class="lb" id="lb" aria-hidden="true">
-  <div class="lb-scroll"><img class="lb-img" alt=""></div>
+  <div class="lb-scroll"><img class="lb-img" alt=""><div class="peek lb-peek"><img class="on" alt=""></div></div>
   <div class="lb-dots"></div>
+  <button class="lb-close" aria-label="Sluiten"><svg viewBox="0 0 18 18" fill="none"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
 </div>
 <script>
 document.querySelectorAll('.variants').forEach(g => {   // placement switch (sokkel / grond): swaps the tile images and its overlay set
@@ -181,10 +224,17 @@ document.querySelectorAll('.variants').forEach(g => {   // placement switch (sok
 (() => {   // overlay: click a tile with data-hires -> big view; click the image for 100% (pan with the mouse); click again, Esc or the grey closes
   // data-hires: high-res images in order; data-thumbs (optional): matching thumbnails, else the tile's own <img>s
   const lb = document.getElementById('lb'), sc = lb.querySelector('.lb-scroll'), im = lb.querySelector('.lb-img'),
-        dotBox = lb.querySelector('.lb-dots');
-  let set = [], idx = 0, seq = 0, dots = [];
+        dotBox = lb.querySelector('.lb-dots'), peek = lb.querySelector('.lb-peek'), peekImg = peek.querySelector('img');
+  let set = [], idx = 0, seq = 0, dots = [], swatches = [];
+  const placePeek = () => {                                           // same spot on the image as in the tile (left 12.2%, top 25%, 27.3% wide; straddles the top/side edge, Tiago 2026-11-30)
+    const r = im.getBoundingClientRect();
+    peek.style.left = (r.left + 0.122 * r.width) + 'px'; peek.style.top = (r.top + 0.25 * r.height) + 'px'; peek.style.width = (0.273 * r.width) + 'px';
+  };
+  im.addEventListener('load', placePeek); addEventListener('resize', placePeek);
+  lb.querySelector('.lb-close').addEventListener('click', e => { e.stopPropagation(); close(); });
   const show = i => {
     idx = (i + set.length) % set.length; unzoom();
+    peek.style.display = swatches[idx] ? '' : 'none'; if (swatches[idx]) peekImg.src = swatches[idx];
     im.src = set[idx].thumb; im.alt = set[idx].alt;
     const token = ++seq, hi = new Image(); hi.src = set[idx].hi;       // thumbnail first, high-res as soon as it is decoded
     const swap = () => { if (token === seq && im.src !== hi.src) im.src = hi.src; };
@@ -195,6 +245,7 @@ document.querySelectorAll('.variants').forEach(g => {   // placement switch (sok
     const his = tile.dataset.hires.split(/\s+/), imgs = [...tile.querySelectorAll(':scope > img')];
     const thumbs = tile.dataset.thumbs ? tile.dataset.thumbs.split(/\s+/) : imgs.map(t => t.currentSrc || t.src);
     set = his.map((h, j) => ({ hi: h, thumb: thumbs[j] || h, alt: (imgs[j] || imgs[0] || {}).alt || '' }));
+    swatches = tile.dataset.swatches ? tile.dataset.swatches.split(/\s+/) : [];
     dotBox.innerHTML = ''; dots = [];
     if (set.length > 1) set.forEach((_, j) => { const b = document.createElement('button'); b.className = 'lb-dot';
       b.setAttribute('aria-label', set[j].alt); b.addEventListener('click', () => show(j)); dotBox.appendChild(b); dots.push(b); });
@@ -231,6 +282,13 @@ document.querySelectorAll('.variants').forEach(g => {   // placement switch (sok
 </script>
 
 <script>
+document.querySelectorAll('.swapstack[data-swatches]').forEach(s => {   // client swatch peek: one image per colour, follows the colour dots
+  const p = document.createElement('div'); p.className = 'peek';
+  const cs = [...s.querySelectorAll(':scope > img')].map(i => i.dataset.c);
+  s.dataset.swatches.split(/\s+/).forEach((u, j) => { const i = document.createElement('img'); i.src = u; i.alt = ''; i.dataset.c = cs[j];
+    if (j === 0) i.className = 'on'; p.appendChild(i); });
+  s.insertBefore(p, s.querySelector('.swatches'));
+});
 document.querySelectorAll('.colortile').forEach(t => t.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => {
   t.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b));
   t.querySelectorAll('.swapstack img').forEach(i => i.classList.toggle('on', i.dataset.c === b.dataset.c));
@@ -305,7 +363,9 @@ function useCamera(cam) {
   controls.enableZoom = false;   // fixed zoom; the mouse wheel scrolls the page
   controls.update();
 }
-function setView(v) { view = v === '1' ? '1' : '2'; measure(); size(); const cam = view === '1' ? ortho : persp; home(cam); useCamera(cam); }
+// V4: grijs matched to the client swatch (about 2x brighter albedo than V1-V3) -> brighter exposure on the live bench
+const V4_EXP = 2.35;   // fitted: live bench mean = V4 Cycles still (2026-11-27)
+function setView(v) { renderer.toneMappingExposure = 2.4 * (v === '4' ? V4_EXP : 1); view = v === '1' ? '1' : '2'; measure(); size(); const cam = view === '1' ? ortho : persp; home(cam); useCamera(cam); }
 setView(document.body.dataset.v);
 addEventListener('versionchange', () => setView(document.body.dataset.v));
 addEventListener('resize', size);
@@ -394,9 +454,9 @@ document.getElementById('loading').remove();
 // ---- Zitelement tiles: same baked scene; hover = subtle camera move.
 //   V1: parallel camera framed like the isometric still. V2 (2026-11-27): perspective camera framed like the V2 stills
 //   (Blender: az 30, el 18, 100 mm lens on 36 mm -> vertical FOV 20.4 deg, distance 11.45 m), background #F2EFEA via CSS.
-function liveTile(el, persp) {
+function liveTile(el, persp, expMul = 1) {
   if (!el) return;
-  const TILE_EXPOSURE = 3.25;   // matched to the Cycles tiles (face-by-face)
+  const TILE_EXPOSURE = 3.25 * expMul;   // matched to the Cycles tiles (face-by-face)
   const r2 = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   r2.setPixelRatio(Math.min(devicePixelRatio, 2));
   r2.outputColorSpace = THREE.SRGBColorSpace; r2.toneMapping = THREE.AgXToneMapping; r2.toneMappingExposure = TILE_EXPOSURE;   // matched to the Cycles stills next to it
@@ -439,18 +499,19 @@ function liveTile(el, persp) {
 liveTile(document.getElementById('tile3d'), false);
 liveTile(document.getElementById('tile3d_v2'), true);
 liveTile(document.getElementById('tile3d_v3'), true);
+liveTile(document.getElementById('tile3d_v4'), true, V4_EXP);
 
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(viewScene, camera); });
 </script>
 
 <script>
-(() => {   // V1 (isometric, grey gradient) / V2 (low perspective, #F2EFEA) / V3 (same, #F4F6F9) switch; remembered per viewer, #v1 / #v2 in the URL wins
-  let v = ['#v1', '#v2', '#v3'].includes(location.hash) ? location.hash.slice(2) : null;
+(() => {   // V1 (isometric, grey gradient) / V2 (low perspective, #F2EFEA) / V3 (same, #F4F6F9) / V4 (100x100 tegel first, colours matched to the client swatches) switch; remembered per viewer, #v1 / #v2 in the URL wins
+  let v = ['#v1', '#v2', '#v3', '#v4'].includes(location.hash) ? location.hash.slice(2) : null;
   if (!v) { try { v = localStorage.getItem('schellevis_v'); } catch (e) {} }
   const set = (x) => { document.body.dataset.v = x; dispatchEvent(new Event('versionchange')); document.querySelectorAll('.vswitch button').forEach(b => b.classList.toggle('on', b.dataset.v === x));
     try { localStorage.setItem('schellevis_v', x); } catch (e) {} };
   document.querySelectorAll('.vswitch button').forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
-  set(['1', '2', '3'].includes(v) ? v : '2');
+  set(['1', '2', '3', '4'].includes(v) ? v : '2');
 })();
 </script>
 </body>
