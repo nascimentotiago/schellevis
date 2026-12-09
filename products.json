@@ -1,0 +1,2177 @@
+[
+ {
+  "id": "te20x20x5",
+  "code": "Tegel 20x20x5",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "20×20×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750000",
+   "antraciet": "1750100",
+   "carbon": "1750020",
+   "roodbruin": "1750050",
+   "creme": "1750082"
+  },
+  "has3d": false,
+  "outs": [
+   "te20x20x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te20x20x7",
+  "code": "Tegel 20x20x7",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "20×20×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1751022",
+   "antraciet": "1751024",
+   "carbon": "1751026"
+  },
+  "has3d": false,
+  "outs": [
+   "te20x20x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te40x40x5",
+  "code": "Tegel 40x40x5",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "40×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750002",
+   "antraciet": "1750102",
+   "carbon": "1750021"
+  },
+  "has3d": false,
+  "outs": [
+   "te40x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te40x40x7",
+  "code": "Tegel 40x40x7",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "40×40×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1751043",
+   "antraciet": "1751044",
+   "carbon": "1751047"
+  },
+  "has3d": false,
+  "outs": [
+   "te40x40x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te50x50x5",
+  "code": "Tegel 50x50x5",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "50×50×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750003",
+   "antraciet": "1750103",
+   "carbon": "1750023",
+   "taupe": "1750072",
+   "roodbruin": "1750053",
+   "creme": "1750081"
+  },
+  "has3d": false,
+  "outs": [
+   "te50x50x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te50x50x7",
+  "code": "Tegel 50x50x7",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "50×50×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1751055",
+   "antraciet": "1751054",
+   "carbon": "1751057",
+   "taupe": "1751051",
+   "creme": ""
+  },
+  "has3d": false,
+  "outs": [
+   "te50x50x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te60x40x5",
+  "code": "Tegel 60x40x5",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "60×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750005",
+   "antraciet": "1750105",
+   "carbon": "1750022",
+   "creme": "1750084"
+  },
+  "has3d": false,
+  "outs": [
+   "te60x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te60x40x7",
+  "code": "Tegel 60x40x7",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "60×40×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1753070",
+   "antraciet": "1753072",
+   "carbon": "1753074"
+  },
+  "has3d": false,
+  "outs": [
+   "te60x40x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te60x60x5",
+  "code": "Tegel 60x60x5",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "60×60×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750004",
+   "antraciet": "1750104",
+   "carbon": "1750024",
+   "taupe": "1750073",
+   "roodbruin": "1750054",
+   "creme": "1750080"
+  },
+  "has3d": false,
+  "outs": [
+   "te60x60x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "te60x60x7",
+  "code": "Tegel 60x60x7",
+  "cat": "Tegels",
+  "name": "Tegel",
+  "size": "60×60×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe"
+  ],
+  "art": {
+   "grijs": "1753060",
+   "antraciet": "1753062",
+   "carbon": "1753065",
+   "taupe": "1753066"
+  },
+  "has3d": false,
+  "outs": [
+   "te60x60x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf80x40x5",
+  "code": "Grote tegel 80x40x5",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "80×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750246",
+   "antraciet": "1750245",
+   "carbon": "1750244"
+  },
+  "has3d": false,
+  "outs": [
+   "gf80x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf80x80x5",
+  "code": "Grote tegel 80x80x5",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "80×80×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750249",
+   "antraciet": "1750250",
+   "carbon": "1750247",
+   "taupe": "1750243",
+   "roodbruin": "1750248",
+   "creme": "1750242"
+  },
+  "has3d": false,
+  "outs": [
+   "gf80x80x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf80x80x10",
+  "code": "Grote tegel 80x80x10",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "80×80×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750253",
+   "antraciet": "1750252",
+   "carbon": "1750254"
+  },
+  "has3d": false,
+  "outs": [
+   "gf80x80x10"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf100x100x5",
+  "code": "Grote tegel 100x100x5",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "100×100×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750200",
+   "antraciet": "1750202",
+   "carbon": "1750204",
+   "taupe": "1750205",
+   "roodbruin": "1750201",
+   "creme": "1750206"
+  },
+  "has3d": false,
+  "outs": [
+   "gf100x100x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf100x100x8",
+  "code": "Grote tegel 100x100x8",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "100×100×8 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe"
+  ],
+  "art": {
+   "grijs": "1750210",
+   "antraciet": "1750212",
+   "carbon": "1750214",
+   "taupe": "1750209"
+  },
+  "has3d": false,
+  "outs": [
+   "gf100x100x8"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf100x100x10",
+  "code": "Grote tegel 100x100x10",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "100×100×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750215",
+   "antraciet": "1750216",
+   "carbon": "1750219",
+   "creme": "1750224"
+  },
+  "has3d": false,
+  "outs": [
+   "gf100x100x10"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf100x100x12",
+  "code": "Grote tegel 100x100x12",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "100×100×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750221",
+   "antraciet": "1750222",
+   "carbon": "1750225"
+  },
+  "has3d": false,
+  "outs": [
+   "gf100x100x12",
+   "tegel100_persp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf120x60x7",
+  "code": "Grote tegel 120x60x7",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "120×60×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750257",
+   "antraciet": "1750258",
+   "carbon": "1750256",
+   "creme": "1750299"
+  },
+  "has3d": false,
+  "outs": [
+   "gf120x60x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf120x120x7",
+  "code": "Grote tegel 120x120x7",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "120×120×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750259",
+   "antraciet": "1750260",
+   "carbon": "1750262"
+  },
+  "has3d": false,
+  "outs": [
+   "gf120x120x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf120x120x12",
+  "code": "Grote tegel 120x120x12",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "120×120×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750278",
+   "antraciet": "1750267",
+   "carbon": "1750279"
+  },
+  "has3d": false,
+  "outs": [
+   "gf120x120x12",
+   "slab_persp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf150x120x10",
+  "code": "Grote tegel 150x120x10",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "150×120×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe"
+  ],
+  "art": {
+   "grijs": "1755011",
+   "antraciet": "1755010",
+   "carbon": "1755012",
+   "taupe": "1755013"
+  },
+  "has3d": false,
+  "outs": [
+   "gf150x120x10"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf200x50x10",
+  "code": "Grote tegel 200x50x10",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "200×50×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe"
+  ],
+  "art": {
+   "grijs": "1751072",
+   "antraciet": "1751070",
+   "carbon": "1751071",
+   "taupe": "1751073"
+  },
+  "has3d": false,
+  "outs": [
+   "gf200x50x10"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf200x100x10",
+  "code": "Grote tegel 200x100x10",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "200×100×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750265",
+   "antraciet": "1750266",
+   "carbon": "1750264",
+   "taupe": "1750282",
+   "creme": "1750283"
+  },
+  "has3d": false,
+  "outs": [
+   "gf200x100x10"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf240x60x12",
+  "code": "Grote tegel 240x60x12",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "240×60×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750286",
+   "antraciet": "1750287"
+  },
+  "has3d": false,
+  "outs": [
+   "gf240x60x12"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gf240x120x12",
+  "code": "Grote tegel 240x120x12",
+  "cat": "Grootformaat tegels",
+  "name": "Grote tegel",
+  "size": "240×120×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750272",
+   "antraciet": "1750269",
+   "carbon": "1750273",
+   "creme": "1750281"
+  },
+  "has3d": false,
+  "outs": [
+   "gf240x120x12"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rt060x7",
+  "code": "Tegel rond Ø60x7",
+  "cat": "Speciale vormen tegels",
+  "name": "Tegel rond",
+  "size": "Ø60×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750412",
+   "antraciet": "1750413"
+  },
+  "has3d": false,
+  "outs": [
+   "rt060x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rt080x7",
+  "code": "Tegel rond Ø80x7",
+  "cat": "Speciale vormen tegels",
+  "name": "Tegel rond",
+  "size": "Ø80×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750417",
+   "antraciet": "1750418"
+  },
+  "has3d": false,
+  "outs": [
+   "rt080x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rt0100x8",
+  "code": "Tegel rond Ø100x8",
+  "cat": "Speciale vormen tegels",
+  "name": "Tegel rond",
+  "size": "Ø100×8 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750414",
+   "antraciet": "1750415"
+  },
+  "has3d": false,
+  "outs": [
+   "rt0100x8"
+  ],
+  "note": ""
+ },
+ {
+  "id": "trapezium",
+  "code": "Trapezium 120x60/30x8",
+  "cat": "Speciale vormen tegels",
+  "name": "Trapezium",
+  "size": "120×60/30×8 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750400",
+   "antraciet": "1750401"
+  },
+  "has3d": false,
+  "outs": [
+   "trapezium"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hexagon-dicht",
+  "code": "Hexagon 37,5x37,5x7",
+  "cat": "Speciale vormen tegels",
+  "name": "Hexagon",
+  "size": "37,5×37,5×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1756055",
+   "antraciet": "1756056",
+   "creme": "1756059"
+  },
+  "has3d": true,
+  "outs": [
+   "hexagon-dicht"
+  ],
+  "note": ""
+ },
+ {
+  "id": "facet-dicht",
+  "code": "Tegel facet 60x60x10",
+  "cat": "Speciale vormen tegels",
+  "name": "Tegel facet",
+  "size": "60×60×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750160",
+   "antraciet": "1750161"
+  },
+  "has3d": false,
+  "outs": [
+   "facet-dicht"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st21x7x8",
+  "code": "Dikformaat 21x7x8",
+  "cat": "Stenen",
+  "name": "Dikformaat",
+  "size": "21×7×8 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750370",
+   "antraciet": "1750372",
+   "carbon": "1750374",
+   "taupe": "1750376",
+   "roodbruin": "1750371",
+   "creme": "1750375"
+  },
+  "has3d": false,
+  "outs": [
+   "st21x7x8"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st15x5x7",
+  "code": "Kleinplaveisel 15x5x7",
+  "cat": "Stenen",
+  "name": "Kleinplaveisel",
+  "size": "15×5×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750380",
+   "antraciet": "1750382"
+  },
+  "has3d": false,
+  "outs": [
+   "st15x5x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sp-wzn400x100x100",
+  "code": "Betonklinker 40x10x10",
+  "cat": "Stenen",
+  "name": "Betonklinker",
+  "size": "40×10×10 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1750132"
+  },
+  "has3d": false,
+  "outs": [
+   "sp-wzn400x100x100"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hexagon-open",
+  "code": "Hexagon open 37,5x37,5x7",
+  "cat": "Grasbetontegels",
+  "name": "Hexagon open",
+  "size": "37,5×37,5×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1850600",
+   "antraciet": "1850601",
+   "creme": "1850604"
+  },
+  "has3d": false,
+  "outs": [
+   "hexagon-open"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sp-wmn400x100x100",
+  "code": "Betonklinker met nok 40x10x10",
+  "cat": "Grasbetontegels",
+  "name": "Betonklinker met nok",
+  "size": "40×10×10 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850300"
+  },
+  "has3d": false,
+  "outs": [
+   "sp-wmn400x100x100"
+  ],
+  "note": ""
+ },
+ {
+  "id": "eco-lang-100x30x7",
+  "code": "Eco-tegel lang 100x30x7",
+  "cat": "Grasbetontegels",
+  "name": "Eco-tegel lang",
+  "size": "100×30×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1850700",
+   "antraciet": "1850701"
+  },
+  "has3d": false,
+  "outs": [
+   "eco-lang-100x30x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "eco-lang-100x50x7",
+  "code": "Eco-tegel lang 100x50x7",
+  "cat": "Grasbetontegels",
+  "name": "Eco-tegel lang",
+  "size": "100×50×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1850710",
+   "antraciet": "1850711"
+  },
+  "has3d": false,
+  "outs": [
+   "eco-lang-100x50x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "facet-open",
+  "code": "Grasbetontegel facet open 60x60x10",
+  "cat": "Grasbetontegels",
+  "name": "Grasbetontegel facet open",
+  "size": "60×60×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1850100",
+   "antraciet": "1850101"
+  },
+  "has3d": false,
+  "outs": [
+   "facet-open"
+  ],
+  "note": ""
+ },
+ {
+  "id": "leaf-open",
+  "code": "Grasbetontegel Leaf 80x80x10",
+  "cat": "Grasbetontegels",
+  "name": "Grasbetontegel Leaf",
+  "size": "80×80×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1850150",
+   "antraciet": "1850151"
+  },
+  "has3d": true,
+  "outs": [
+   "leaf-open"
+  ],
+  "note": ""
+ },
+ {
+  "id": "wecko",
+  "code": "Wecko tegel 100x100x12",
+  "cat": "Grasbetontegels",
+  "name": "Wecko tegel",
+  "size": "100×100×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1856060",
+   "antraciet": "1856061"
+  },
+  "has3d": false,
+  "outs": [
+   "wecko"
+  ],
+  "note": ""
+ },
+ {
+  "id": "matrix",
+  "code": "Grasbetonplaat Matrix 200x100x10",
+  "cat": "Grasbetonplaat",
+  "name": "Grasbetonplaat Matrix",
+  "size": "200×100×10 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1850200",
+   "antraciet": "1850201"
+  },
+  "has3d": false,
+  "outs": [
+   "matrix"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-125",
+  "code": "Flowplaat 125 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 125",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850400"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-125"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-125-r",
+  "code": "Flowplaat 125 R 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 125 R",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850401"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-125-r"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-100",
+  "code": "Flowplaat 100 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 100",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850402"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-100"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-100-rr",
+  "code": "Flowplaat 100 RR 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 100 RR",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850403"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-100-rr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-100-rl",
+  "code": "Flowplaat 100 RL 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 100 RL",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850404"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-100-rl"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-50",
+  "code": "Flowplaat 50 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 50",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850405"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-50"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-50-rr",
+  "code": "Flowplaat 50 RR 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 50 RR",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850406"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-50-rr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-50-rl",
+  "code": "Flowplaat 50 RL 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 50 RL",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850407"
+  },
+  "has3d": true,
+  "outs": [
+   "flow125-50-rl"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow125-dicht",
+  "code": "Flowplaat dicht 125x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat dicht",
+  "size": "125×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850408"
+  },
+  "has3d": false,
+  "outs": [
+   "flow125-dicht"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow80-80",
+  "code": "Flowplaat 80 80x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 80",
+  "size": "80×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850500"
+  },
+  "has3d": true,
+  "outs": [
+   "flow80-80"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow80-80r",
+  "code": "Flowplaat 80R 80x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 80R",
+  "size": "80×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850501"
+  },
+  "has3d": true,
+  "outs": [
+   "flow80-80r"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow80-60",
+  "code": "Flowplaat 60 80x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 60",
+  "size": "80×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850502"
+  },
+  "has3d": true,
+  "outs": [
+   "flow80-60"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow80-60rr",
+  "code": "Flowplaat 60RR 80x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 60RR",
+  "size": "80×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850503"
+  },
+  "has3d": true,
+  "outs": [
+   "flow80-60rr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow80-60rl",
+  "code": "Flowplaat 60RL 80x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 60RL",
+  "size": "80×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850504"
+  },
+  "has3d": true,
+  "outs": [
+   "flow80-60rl"
+  ],
+  "note": ""
+ },
+ {
+  "id": "flow80-80-dicht",
+  "code": "Flowplaat 80 dicht 80x62,5x14",
+  "cat": "Grasbetonplaat",
+  "name": "Flowplaat 80 dicht",
+  "size": "80×62,5×14 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1850505"
+  },
+  "has3d": false,
+  "outs": [
+   "flow80-80-dicht"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x20x5",
+  "code": "Opsluiting 100x20x5",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×20×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "roodbruin",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750450",
+   "antraciet": "1750452",
+   "carbon": "1750476",
+   "taupe": "1750442",
+   "roodbruin": "1750451",
+   "creme": "1750441"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x20x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x20x7",
+  "code": "Opsluiting 100x20x7",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×20×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750455",
+   "antraciet": "1750457",
+   "carbon": "1750477"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x20x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x30x5",
+  "code": "Opsluiting 100x30x5",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×30×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750454",
+   "antraciet": "1750459",
+   "carbon": "1750478",
+   "creme": "1750440"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x30x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x30x7",
+  "code": "Opsluiting 100x30x7",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×30×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750473",
+   "antraciet": "1750460",
+   "carbon": "1750479"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x30x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x40x5",
+  "code": "Opsluiting 100x40x5",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750468",
+   "antraciet": "1750464",
+   "carbon": "1750484"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x40x7",
+  "code": "Opsluiting 100x40x7",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×40×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750465",
+   "antraciet": "1750463",
+   "carbon": "1750485"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x40x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x50x5",
+  "code": "Opsluiting 100x50x5",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×50×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750474",
+   "antraciet": "1750472",
+   "carbon": "1750482"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x50x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "op100x50x7",
+  "code": "Opsluiting 100x50x7",
+  "cat": "Opsluitingen",
+  "name": "Opsluiting",
+  "size": "100×50×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750469",
+   "antraciet": "1750471",
+   "carbon": "1750483"
+  },
+  "has3d": false,
+  "outs": [
+   "op100x50x7"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt100x37x15",
+  "code": "Traptrede 100x37x15",
+  "cat": "Traptreden",
+  "name": "Traptrede",
+  "size": "100×37×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750511",
+   "antraciet": "1750512",
+   "carbon": "1750513",
+   "taupe": "1750514",
+   "creme": "1750510"
+  },
+  "has3d": false,
+  "outs": [
+   "tt100x37x15"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt200x37x15",
+  "code": "Traptrede 200x37x15",
+  "cat": "Traptreden",
+  "name": "Traptrede",
+  "size": "200×37×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750530",
+   "antraciet": "1750531"
+  },
+  "has3d": false,
+  "outs": [
+   "tt200x37x15"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt50x37x15",
+  "code": "Halve traptrede 50x37x15",
+  "cat": "Traptreden",
+  "name": "Halve traptrede",
+  "size": "50×37×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750710",
+   "antraciet": "1750709",
+   "carbon": "1750713"
+  },
+  "has3d": false,
+  "outs": [
+   "tt50x37x15"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt-hoek-37-15-buiten",
+  "code": "Trap hoekstuk 90° buiten (37/15) 60x60",
+  "cat": "Traptreden",
+  "name": "Trap hoekstuk 90° buiten (37/15)",
+  "size": "60×60 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750718",
+   "antraciet": "1750714",
+   "carbon": "1750717",
+   "creme": "1750721"
+  },
+  "has3d": false,
+  "outs": [
+   "tt-hoek-37-15-buiten"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt-hoek-37-15-binnen",
+  "code": "Trap hoekstuk 90° binnen (37/15) 60x60",
+  "cat": "Traptreden",
+  "name": "Trap hoekstuk 90° binnen (37/15)",
+  "size": "60×60 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750719",
+   "antraciet": "1750715",
+   "carbon": "1750716",
+   "creme": "1750722"
+  },
+  "has3d": false,
+  "outs": [
+   "tt-hoek-37-15-binnen"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt100x40x20",
+  "code": "Traptrede 100x40x20",
+  "cat": "Traptreden",
+  "name": "Traptrede",
+  "size": "100×40×20 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "roodbruin"
+  ],
+  "art": {
+   "grijs": "1750500",
+   "antraciet": "1750502",
+   "carbon": "1750504",
+   "roodbruin": "1750501"
+  },
+  "has3d": false,
+  "outs": [
+   "tt100x40x20"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt50x40x20",
+  "code": "Halve traptrede 50x40x20",
+  "cat": "Traptreden",
+  "name": "Halve traptrede",
+  "size": "50×40×20 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750705",
+   "antraciet": "1750703",
+   "carbon": "1750706"
+  },
+  "has3d": false,
+  "outs": [
+   "tt50x40x20"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt-hoek-40-20-buiten",
+  "code": "Trap hoekstuk 90° buiten (40/20) 60x60",
+  "cat": "Traptreden",
+  "name": "Trap hoekstuk 90° buiten (40/20)",
+  "size": "60×60 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750712",
+   "antraciet": "1750701",
+   "carbon": "1750708"
+  },
+  "has3d": false,
+  "outs": [
+   "tt-hoek-40-20-buiten"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt-hoek-40-20-binnen",
+  "code": "Trap hoekstuk 90° binnen (40/20) 60x60",
+  "cat": "Traptreden",
+  "name": "Trap hoekstuk 90° binnen (40/20)",
+  "size": "60×60 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750711",
+   "antraciet": "1750702",
+   "carbon": "1750707"
+  },
+  "has3d": false,
+  "outs": [
+   "tt-hoek-40-20-binnen"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tt100x40x15",
+  "code": "Traptrede L-vorm 100x40x15",
+  "cat": "Traptreden",
+  "name": "Traptrede L-vorm",
+  "size": "100×40×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750601",
+   "antraciet": "1750603",
+   "carbon": "1750605"
+  },
+  "has3d": false,
+  "outs": [
+   "tt100x40x15",
+   "slabstair_persp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st75x15x15",
+  "code": "Stapelelement 75x15x15",
+  "cat": "Stapelelementen",
+  "name": "Stapelelement",
+  "size": "75×15×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1750805",
+   "antraciet": "1750802",
+   "carbon": "1750803",
+   "taupe": "1750804",
+   "creme": "1750800"
+  },
+  "has3d": false,
+  "outs": [
+   "st75x15x15"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st100x20x12",
+  "code": "Stapelelement 100x20x12",
+  "cat": "Stapelelementen",
+  "name": "Stapelelement",
+  "size": "100×20×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet"
+  ],
+  "art": {
+   "grijs": "1750829",
+   "antraciet": "1750830"
+  },
+  "has3d": false,
+  "outs": [
+   "st100x20x12"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st100x20x20",
+  "code": "Stapelelement 100x20x20",
+  "cat": "Stapelelementen",
+  "name": "Stapelelement",
+  "size": "100×20×20 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1750821",
+   "antraciet": "1750820",
+   "carbon": "1750822"
+  },
+  "has3d": false,
+  "outs": [
+   "st100x20x20"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st-gw-1-100x20x20",
+  "code": "Groenwandelement beplanting 100x20x20",
+  "cat": "Stapelelementen",
+  "name": "Groenwandelement beplanting",
+  "size": "100×20×20 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1750870"
+  },
+  "has3d": false,
+  "outs": [
+   "st-gw-1-100x20x20"
+  ],
+  "note": ""
+ },
+ {
+  "id": "st-gw-2-100x20x20",
+  "code": "Groenwandelement druppelslang 100x20x20",
+  "cat": "Stapelelementen",
+  "name": "Groenwandelement druppelslang",
+  "size": "100×20×20 cm",
+  "colors": [
+   "grijs"
+  ],
+  "art": {
+   "grijs": "1750871"
+  },
+  "has3d": false,
+  "outs": [
+   "st-gw-2-100x20x20"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bb100x20x12",
+  "code": "Betonbiels met facet 100x20x12",
+  "cat": "Betonbiels",
+  "name": "Betonbiels met facet",
+  "size": "100×20×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1800049",
+   "antraciet": "1800050",
+   "carbon": "1800051"
+  },
+  "has3d": false,
+  "outs": [
+   "bb100x20x12"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zw100x40x5",
+  "code": "Zwembadrand 100x40x5",
+  "cat": "Zwembadranden",
+  "name": "Zwembadrand",
+  "size": "100×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1754000",
+   "antraciet": "1754002",
+   "carbon": "1754008",
+   "taupe": "1754018",
+   "creme": "1754026"
+  },
+  "has3d": false,
+  "outs": [
+   "zw100x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zwhr100x40x5",
+  "code": "Zwembadrand hoek rechts 100/60x40x5",
+  "cat": "Zwembadranden",
+  "name": "Zwembadrand hoek rechts",
+  "size": "100/60×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1754021",
+   "antraciet": "1754023",
+   "carbon": "1754025",
+   "taupe": "1754029",
+   "creme": "1754030"
+  },
+  "has3d": false,
+  "outs": [
+   "zwhr100x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zwhl100x40x5",
+  "code": "Zwembadrand hoek links 100/60x40x5",
+  "cat": "Zwembadranden",
+  "name": "Zwembadrand hoek links",
+  "size": "100/60×40×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "taupe",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1754020",
+   "antraciet": "1754022",
+   "carbon": "1754024",
+   "taupe": "1754027",
+   "creme": "1754028"
+  },
+  "has3d": false,
+  "outs": [
+   "zwhl100x40x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zw100x100x5",
+  "code": "Zwembadrand 100x100x5",
+  "cat": "Zwembadranden",
+  "name": "Zwembadrand",
+  "size": "100×100×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1754010",
+   "antraciet": "1754007",
+   "carbon": "1754009"
+  },
+  "has3d": false,
+  "outs": [
+   "zw100x100x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zwh100x100x5",
+  "code": "Zwembadrand hoek 100x100x5",
+  "cat": "Zwembadranden",
+  "name": "Zwembadrand hoek",
+  "size": "100×100×5 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1754014",
+   "antraciet": "1754013",
+   "carbon": "1754012"
+  },
+  "has3d": false,
+  "outs": [
+   "zwh100x100x5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zi100x60x40",
+  "code": "Zitelement 100x60x40",
+  "cat": "Zitelementen",
+  "name": "Zitelement",
+  "size": "100×60×40 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon",
+   "creme"
+  ],
+  "art": {
+   "grijs": "1757010",
+   "antraciet": "1757001",
+   "carbon": "1757005",
+   "creme": "1757013"
+  },
+  "has3d": false,
+  "outs": [
+   "zi100x60x40",
+   "zit100_floor",
+   "zit100_persp",
+   "zit100_sharp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zi90x50x15",
+  "code": "Sokkel 90x50x15",
+  "cat": "Zitelementen",
+  "name": "Sokkel",
+  "size": "90×50×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757012",
+   "antraciet": "1757002",
+   "carbon": "1757007"
+  },
+  "has3d": false,
+  "outs": [
+   "zi90x50x15"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zi200x60x40",
+  "code": "Zitelement 200x60x40",
+  "cat": "Zitelementen",
+  "name": "Zitelement",
+  "size": "200×60×40 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757009",
+   "antraciet": "1757003",
+   "carbon": "1757006"
+  },
+  "has3d": false,
+  "outs": [
+   "zi200x60x40"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zi190x50x15",
+  "code": "Sokkel 190x50x15",
+  "cat": "Zitelementen",
+  "name": "Sokkel",
+  "size": "190×50×15 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757011",
+   "antraciet": "1757004",
+   "carbon": "1757008"
+  },
+  "has3d": false,
+  "outs": [
+   "zi190x50x15"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zi50x50x50",
+  "code": "Zitelement vierkant 50x50x50",
+  "cat": "Zitelementen",
+  "name": "Zitelement vierkant",
+  "size": "50×50×50 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757040",
+   "antraciet": "1757041",
+   "carbon": "1757042"
+  },
+  "has3d": false,
+  "outs": [
+   "zi50x50x50",
+   "kubus_persp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rond-zitelement-60",
+  "code": "Zitelement rond Ø60x40",
+  "cat": "Zitelementen",
+  "name": "Zitelement rond",
+  "size": "Ø60×40 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757016",
+   "antraciet": "1757017",
+   "carbon": "1757015"
+  },
+  "has3d": true,
+  "outs": [
+   "rond-zitelement-60",
+   "rond60_persp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rond-zitelement-80",
+  "code": "Zitelement rond Ø80x40",
+  "cat": "Zitelementen",
+  "name": "Zitelement rond",
+  "size": "Ø80×40 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757020",
+   "antraciet": "1757021",
+   "carbon": "1757022"
+  },
+  "has3d": true,
+  "outs": [
+   "rond-zitelement-80"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rond-zitelement-100",
+  "code": "Zitelement rond Ø100x40",
+  "cat": "Zitelementen",
+  "name": "Zitelement rond",
+  "size": "Ø100×40 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757025",
+   "antraciet": "1757026",
+   "carbon": "1757027"
+  },
+  "has3d": true,
+  "outs": [
+   "rond-zitelement-100"
+  ],
+  "note": ""
+ },
+ {
+  "id": "curve-bank-200",
+  "code": "Zitelement gebogen (curve) 200x60x47",
+  "cat": "Zitelementen",
+  "name": "Zitelement gebogen (curve)",
+  "size": "200×60×47 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "carbon"
+  ],
+  "art": {
+   "grijs": "1757061",
+   "antraciet": "1757062",
+   "carbon": "1757060"
+  },
+  "has3d": true,
+  "outs": [
+   "curve-bank-200",
+   "curve200_persp"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cityscape",
+  "code": "Cityscape 66x51x7",
+  "cat": "Studio Wae",
+  "name": "Cityscape",
+  "size": "66×51×7 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "roodbruin"
+  ],
+  "art": {
+   "grijs": "1900200",
+   "antraciet": "1900201",
+   "roodbruin": "1900202"
+  },
+  "has3d": true,
+  "outs": [
+   "cityscape"
+  ],
+  "note": ""
+ },
+ {
+  "id": "the-box-6",
+  "code": "Box 60x40x6",
+  "cat": "Studio Wae",
+  "name": "Box",
+  "size": "60×40×6 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "roodbruin"
+  ],
+  "art": {
+   "grijs": "1900300",
+   "antraciet": "1900301",
+   "roodbruin": "1900302"
+  },
+  "has3d": true,
+  "outs": [
+   "the-box-6"
+  ],
+  "note": ""
+ },
+ {
+  "id": "the-box-8",
+  "code": "Box 60x40x8",
+  "cat": "Studio Wae",
+  "name": "Box",
+  "size": "60×40×8 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "roodbruin"
+  ],
+  "art": {
+   "grijs": "1900400",
+   "antraciet": "1900401",
+   "roodbruin": "1900402"
+  },
+  "has3d": true,
+  "outs": [
+   "the-box-8"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parkwae",
+  "code": "ParkWae 60x40x12",
+  "cat": "Studio Wae",
+  "name": "ParkWae",
+  "size": "60×40×12 cm",
+  "colors": [
+   "grijs",
+   "antraciet",
+   "roodbruin"
+  ],
+  "art": {
+   "grijs": "1900100",
+   "antraciet": "1900101",
+   "roodbruin": "1900102"
+  },
+  "has3d": true,
+  "outs": [
+   "parkwae"
+  ],
+  "note": ""
+ }
+]

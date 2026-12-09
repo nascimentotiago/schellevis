@@ -1,0 +1,284 @@
+{
+"bb100x20x12": {
+"hold": true
+},
+"curve-bank-200": {
+"hold": false
+},
+"eco-lang-100x30x7": {
+"hold": true
+},
+"eco-lang-100x50x7": {
+"hold": true
+},
+"facet-dicht": {
+"hold": true
+},
+"flow125-dicht": {
+"hold": false
+},
+"flow80-80-dicht": {
+"hold": false
+},
+"gf100x100x10": {
+"hold": false
+},
+"gf100x100x12": {
+"hold": false
+},
+"gf100x100x5": {
+"hold": false
+},
+"gf100x100x8": {
+"hold": false
+},
+"gf120x120x12": {
+"hold": false
+},
+"gf120x120x7": {
+"hold": false
+},
+"gf120x60x7": {
+"hold": false
+},
+"gf150x120x10": {
+"hold": false
+},
+"gf200x100x10": {
+"hold": false
+},
+"gf200x50x10": {
+"hold": false
+},
+"gf240x120x12": {
+"hold": false
+},
+"gf240x60x12": {
+"hold": false
+},
+"gf80x40x5": {
+"hold": false
+},
+"gf80x80x10": {
+"hold": false
+},
+"gf80x80x5": {
+"hold": false
+},
+"hexagon-open": {
+"hold": false
+},
+"leaf-open": {
+"hold": false
+},
+"matrix": {
+"hold": false
+},
+"op100x20x5": {
+"hold": false
+},
+"op100x20x7": {
+"hold": false
+},
+"op100x30x5": {
+"hold": false
+},
+"op100x30x7": {
+"hold": false
+},
+"op100x40x5": {
+"hold": false
+},
+"op100x40x7": {
+"hold": false
+},
+"op100x50x5": {
+"hold": false
+},
+"op100x50x7": {
+"hold": false
+},
+"rond-zitelement-100": {
+"hold": false
+},
+"rond-zitelement-60": {
+"hold": false
+},
+"rond-zitelement-80": {
+"hold": false
+},
+"rt0100x8": {
+"hold": false
+},
+"rt060x7": {
+"hold": false
+},
+"rt080x7": {
+"hold": false
+},
+"sp-wmn400x100x100": {
+"hold": true
+},
+"sp-wzn400x100x100": {
+"hold": false
+},
+"st-gw-1-100x20x20": {
+"hold": true
+},
+"st-gw-2-100x20x20": {
+"hold": true
+},
+"st100x20x12": {
+"hold": false
+},
+"st100x20x20": {
+"hold": false
+},
+"st15x5x7": {
+"hold": false
+},
+"st21x7x8": {
+"hold": false
+},
+"st75x15x15": {
+"hold": false
+},
+"te20x20x5": {
+"hold": false
+},
+"te20x20x7": {
+"hold": false
+},
+"te40x40x5": {
+"hold": false
+},
+"te40x40x7": {
+"hold": false
+},
+"te50x50x5": {
+"hold": false
+},
+"te50x50x7": {
+"hold": false
+},
+"te60x40x5": {
+"hold": false
+},
+"te60x40x7": {
+"hold": false
+},
+"te60x60x5": {
+"hold": false
+},
+"te60x60x7": {
+"hold": false
+},
+"trapezium": {
+"hold": false
+},
+"tt-hoek-37-15-binnen": {
+"hold": true
+},
+"tt-hoek-37-15-buiten": {
+"hold": true
+},
+"tt-hoek-40-20-binnen": {
+"hold": true
+},
+"tt-hoek-40-20-buiten": {
+"hold": true
+},
+"tt100x37x15": {
+"hold": false
+},
+"tt100x40x15": {
+"hold": true
+},
+"tt100x40x20": {
+"hold": false
+},
+"tt200x37x15": {
+"hold": false
+},
+"tt50x37x15": {
+"hold": false
+},
+"tt50x40x20": {
+"hold": false
+},
+"wecko": {
+"hold": false
+},
+"zi100x60x40": {
+"hold": false
+},
+"zi190x50x15": {
+"hold": false
+},
+"zi200x60x40": {
+"hold": false
+},
+"zi50x50x50": {
+"hold": false
+},
+"zi90x50x15": {
+"hold": false
+},
+"zw100x100x5": {
+"hold": true
+},
+"zw100x40x5": {
+"hold": true
+},
+"zwh100x100x5": {
+"hold": true
+},
+"zwhl100x40x5": {
+"hold": true
+},
+"zwhr100x40x5": {
+"hold": true
+},
+"flow125-50-rl": {
+"hold": false
+},
+"flow80-80r": {
+"hold": false
+},
+"flow125-100": {
+"hold": false
+},
+"flow125-50-rr": {
+"hold": false
+},
+"flow80-60rr": {
+"hold": false
+},
+"flow125-125-r": {
+"hold": false
+},
+"flow125-100-rr": {
+"hold": false
+},
+"flow80-60": {
+"hold": false
+},
+"flow125-125": {
+"hold": false
+},
+"flow125-100-rl": {
+"hold": false
+},
+"flow125-50": {
+"hold": false
+},
+"flow80-80": {
+"hold": true
+},
+"flow80-60rl": {
+"hold": false
+},
+"hexagon-dicht": {
+"hold": true
+}
+}

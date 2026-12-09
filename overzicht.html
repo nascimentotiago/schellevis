@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schellevis – render overzicht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0; }
+  :root { --ink:#282826; --muted:#78786f; --tile:#e4e4e1; --line:rgba(40,40,38,.1); }
+  body { background:#fff; color:var(--ink); font-family:Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1680px; margin:0 auto; padding:56px 48px 96px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:48px; }
+  .logo { display:block; height:40px; width:auto; }
+  .now { display:flex; align-items:center; gap:10px; min-width:0; text-align:right; line-height:1.4; font-size:13px; color:var(--muted); min-height:32px; }
+  .now b { color:var(--ink); font-weight:500; }
+  .pulse { flex:none; width:8px; height:8px; border-radius:50%; background:#e0602b; animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.25; } }
+  .head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:20px; }
+  h1 { font-size:22px; font-weight:600; letter-spacing:-0.01em; }
+  .count { color:var(--muted); font-size:14px; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .bar + .bar { margin-bottom:28px; }
+  .chip { border:0; font:500 13px/1 Inter, system-ui, sans-serif; color:var(--ink); background:rgba(40,40,38,.06); padding:9px 13px;
+          border-radius:999px; cursor:pointer; transition:background .15s, color .15s; white-space:nowrap; }
+  .chip:hover { background:rgba(40,40,38,.11); }
+  .chip.on { background:var(--ink); color:#fff; }
+  .chip .n { opacity:.5; margin-left:5px; font-variant-numeric:tabular-nums; }
+  .sep { width:1px; background:var(--line); margin:0 6px; }
+  .cols { display:flex; gap:2px; padding:3px; border-radius:999px; background:rgba(40,40,38,.06); }
+  .cols button { border:0; background:transparent; font:500 13px/1 Inter, system-ui, sans-serif; color:var(--ink); padding:7px 11px; border-radius:999px; cursor:pointer; opacity:.55; }
+  .cols button.on { background:#fff; opacity:1; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .grid { display:grid; grid-template-columns:repeat(var(--cols,5), minmax(0,1fr)); gap:28px 20px; }
+  .cat { grid-column:1 / -1; font-size:13px; font-weight:500; color:var(--muted); padding-top:20px; border-top:1px solid var(--line); }
+  .cat:first-child { padding-top:0; border-top:0; }
+  figure { min-width:0; }
+  .tile { position:relative; aspect-ratio:4/5; border-radius:14px; overflow:hidden; background:var(--tile); }
+  .tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .25s; }
+  .tile img.on { opacity:1; }
+  .tile .detail { opacity:0; }
+  .tile:hover .detail.ok { opacity:1; }
+  .tile img.shape { opacity:.4; }   /* grey shape previews are placeholders, not renders (Tiago 2026-12-07: fade to ~40%) */
+  .vorm { position:absolute; left:10px; bottom:10px; z-index:2; font:500 11px/1 Inter, system-ui, sans-serif; padding:6px 8px; border-radius:999px; background:rgba(255,255,255,.7); color:var(--muted); }
+  .ph { position:absolute; inset:0; display:grid; place-items:center; color:rgba(40,40,38,.28); font-size:12px; letter-spacing:.02em; }
+  .badges { position:absolute; left:10px; right:10px; top:10px; display:flex; justify-content:space-between; align-items:flex-start; z-index:2; pointer-events:none; }
+  .b3d { font:600 10px/1 Inter, system-ui, sans-serif; letter-spacing:.04em; padding:5px 6px; border-radius:6px; background:var(--ink); color:#fff; }
+  .b3d.no { opacity:.2; }
+  .right { display:flex; gap:6px; align-items:center; }
+  .chk { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:#fff; }
+  .chk svg { width:12px; height:12px; stroke:var(--ink); stroke-width:2.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .chk.done { background:var(--ink); }
+  .chk.done svg { stroke:#fff; }
+  .chk.half { background:#fff; }
+  .chk.half svg { opacity:.35; }
+  .queued { font:500 11px/1 Inter, system-ui, sans-serif; padding:6px 8px; border-radius:999px; background:#fff; color:var(--muted); }
+  .rendering { display:flex; align-items:center; gap:6px; font:500 11px/1 Inter, system-ui, sans-serif; padding:6px 8px; border-radius:999px; background:#fff; }
+  .swatches { position:absolute; right:10px; bottom:10px; z-index:2; display:flex; gap:7px; padding:6px 8px; border-radius:999px; background:rgba(255,255,255,.6); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  .sw { width:18px; height:18px; border-radius:50%; border:0; padding:0; background:var(--c); cursor:pointer; box-shadow:0 0 0 1.5px rgba(255,255,255,.9);
+        display:grid; place-items:center; }
+  .sw svg { width:10px; height:10px; stroke:#fff; stroke-width:2.6; fill:none; stroke-linecap:round; stroke-linejoin:round; display:none; }
+  .sw.lt svg { stroke:var(--ink); }
+  .sw.ok svg { display:block; }
+  .sw.on { box-shadow:0 0 0 1.5px rgba(255,255,255,.9), 0 0 0 3px var(--ink); }
+  figcaption { padding:10px 2px 0; display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .name { font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .meta { font-size:12px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .tile { cursor:zoom-in; }   /* Tiago 2026-12-08: every tile opens (final render, else the shape preview) */
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(244,246,249,.97); display:none; flex-direction:column; }
+  .lb.on { display:flex; }
+  .lb-bar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 24px; }
+  .lb-title { font-size:14px; font-weight:500; } .lb-title span { color:var(--muted); font-weight:400; margin-left:8px; }
+  .lb-ctl { display:flex; gap:8px; align-items:center; }
+  .lb-x { border:0; background:rgba(40,40,38,.06); width:34px; height:34px; border-radius:50%; font:400 20px/1 Inter, system-ui, sans-serif; cursor:pointer; color:var(--ink); }
+  .lb-x:hover { background:rgba(40,40,38,.11); }
+  .lb-img { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 72px 24px; position:relative; }
+  .lb-img img { max-width:100%; max-height:100%; object-fit:contain; border-radius:6px; }
+  .lb-img img.zoom { max-width:none; max-height:none; cursor:zoom-out; }
+  .lb-img.zoomed { overflow:auto; display:block; padding:0; }
+  .lb-img:not(.zoomed) img { cursor:zoom-in; }
+  .lb-nav { position:absolute; top:50%; transform:translateY(-50%); border:0; background:#fff; width:42px; height:42px; border-radius:50%;
+            box-shadow:0 1px 3px rgba(0,0,0,.12); font:400 20px/1 Inter, system-ui, sans-serif; cursor:pointer; color:var(--ink); }
+  .lb-nav.prev { left:16px; } .lb-nav.next { right:16px; }
+  .lb-img.zoomed .lb-nav { display:none; }
+  .lb .swatches { position:static; background:rgba(40,40,38,.06); }
+  .empty { grid-column:1 / -1; color:var(--muted); font-size:14px; padding:40px 0; }
+  @media (max-width:1300px) { .grid { --cols:4 !important; } }
+  @media (max-width:900px) { .grid { --cols:2 !important; gap:20px 14px; } .wrap { padding:32px 16px 64px; } .cols { display:none; } }
+</style>
+<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued { display:none !important; }</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="now" id="now"></div></header>
+  <div class="head">
+    <div><h1>Productbeelden</h1><div class="count" id="count"></div></div>
+    <div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div>
+  </div>
+  <div class="bar" id="cats"></div>
+  <div class="bar" id="flags"></div>
+  <main class="grid" id="grid"></main>
+</div>
+<div class="lb" id="lb"><div class="lb-bar"><div class="lb-title" id="lbt"></div>
+  <div class="lb-ctl"><div id="lbsw"></div><div class="cols" id="lbk"><button data-k="full">Totaal</button><button data-k="detail">Detail</button></div>
+  <button class="lb-x" id="lbx" aria-label="Sluiten">&times;</button></div></div>
+  <div class="lb-img" id="lbi"><button class="lb-nav prev" data-d="-1" aria-label="Vorige">&#8249;</button><img id="lbimg" alt=""><button class="lb-nav next" data-d="1" aria-label="Volgende">&#8250;</button></div></div>
+<script>
+const COLORS = { grijs:['Grijs','#a6a2a0'], antraciet:['Antraciet','#6a6969'], carbon:['Carbon','#4f4f4f'], creme:['Crème','#ddd2c8'],
+                 roodbruin:['Roodbruin','#7a5247'], taupe:['Taupe','#605652'], zwart:['Zwart','#2f2f2f'], wit:['Wit','#eeece8'], bruin:['Bruin','#6b5244'] };
+const light = c => ['creme', 'wit'].includes(c);
+const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.4 2.4 5.2-5.4"/></svg>';
+let products = [], status = { out:null }, queue = null, qmac = null, catSel = new Set(), flagSel = new Set();
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+
+// final images: img/final/<id>_<colour>_full.jpg and _detail.jpg (render_final writes them); a product is done when the
+// first colour has both
+const src = (p, c, kind) => `img/final/${p.id}_${c}_${kind}.jpg`;
+// which finished images exist: the local server's folder listing (one request); online a manifest.json in that folder
+let files = new Set();
+async function listFinal() {
+  try { const r = await fetch('img/final/manifest.json', { cache:'no-store' }); if (r.ok) { files = new Set(await r.json()); return; } } catch(e) {}
+  try { const t = await (await fetch('img/final/', { cache:'no-store' })).text();
+        files = new Set([...t.matchAll(/href="([^"?#]+\.jpg)"/g)].map(m => 'img/final/' + decodeURIComponent(m[1]))); } catch(e) {}
+}
+const exists = async u => files.has(u);
+// local only: grey shape previews for products without a final render (img/shape/<id>.jpg, not in git);
+// img/shape/manifest.json = { id: { hold:true|false } }
+let shapes = {};
+async function listShapes() { try { const r = await fetch('img/shape/manifest.json', { cache:'no-store' }); if (r.ok) shapes = await r.json(); } catch(e) {} }
+async function probe() {
+  await listFinal();
+  for (const p of products) { const c = p.colors[0] || 'grijs'; p.full = files.has(src(p, c, 'full')); p.detail = files.has(src(p, c, 'detail'));
+    // Tiago 2026-12-07: 'klaar' only when every colour has full + detail
+    const cs = p.colors.length ? p.colors : ['grijs'];
+    p.cdone = Object.fromEntries(cs.map(x => [x, files.has(src(p, x, 'full')) && files.has(src(p, x, 'detail'))]));
+    p.all = cs.every(x => p.cdone[x]); p.any = cs.some(x => files.has(src(p, x, 'full')) || files.has(src(p, x, 'detail'))); }
+}
+const inq = (p, list) => (list || []).some(q => q.id === p.id);
+const state = p => [queue, qmac].some(q => q && q.current && q.current.id === p.id) ? 'rendering'
+                 : p.id && status.out && (status.renders || []).includes(p.id) ? 'rendering'
+                 : p.all ? 'done' : queue && inq(p, queue.queued) ? 'queued'
+                 : p.any ? 'half' : 'todo';
+
+function chips() {
+  const cats = [...new Set(products.map(p => p.cat))];
+  const n = f => products.filter(f).length;
+  document.getElementById('cats').innerHTML = `<button class="chip ${catSel.size ? '' : 'on'}" data-cat="">Alles<span class="n">${products.length}</span></button>` +
+    cats.map(c => `<button class="chip ${catSel.has(c) ? 'on' : ''}" data-cat="${c}">${c}<span class="n">${n(p => p.cat === c)}</span></button>`).join('');
+  const F = [['3d','Met 3D', p => p.has3d], ['no3d','Zonder 3D', p => !p.has3d], ['todo','Te doen', p => state(p) !== 'done'],
+             ['rendering','Bezig', p => state(p) === 'rendering'], ['queued','In wachtrij', p => state(p) === 'queued' || (queue && inq(p, queue.queued))], ['done','Klaar', p => state(p) === 'done']];
+  document.getElementById('flags').innerHTML = F.map(([k, l, f]) => `<button class="chip ${flagSel.has(k) ? 'on' : ''}" data-flag="${k}">${l}<span class="n">${n(f)}</span></button>`).join('');
+  window.FLAGS = Object.fromEntries(F.map(([k, , f]) => [k, f]));
+}
+
+function tile(p) {
+  const st = state(p), c0 = p.colors[0] || 'grijs';
+  const right = st === 'rendering' ? `<span class="rendering"><span class="pulse"></span>Rendert</span>`
+              : st === 'queued' ? `<span class="queued">In wachtrij</span>`
+              : st === 'done' ? `<span class="chk done" title="${p.colors.length > 1 ? 'Alle kleuren klaar' : 'Totaal + detail klaar'}">${CHECK}</span>`
+              : st === 'half' && p.colors.length <= 1 ? `<span class="chk half" title="${p.colors.length > 1 ? 'Niet alle kleuren klaar' : (p.full ? 'Totaal' : 'Detail') + ' klaar'}">${CHECK}</span>` : '';
+  const sw = p.colors.length > 1 ? `<div class="swatches">${p.colors.map((c, i) =>
+      `<button class="sw ${i ? '' : 'on'} ${p.cdone[c] && !p.all ? 'ok' : ''} ${light(c) ? 'lt' : ''}" data-c="${c}" style="--c:${(COLORS[c] || [c, '#999'])[1]}" title="${(COLORS[c] || [c])[0]}${p.cdone[c] ? ' · klaar' : ''}" aria-label="${(COLORS[c] || [c])[0]}">${CHECK}</button>`).join('')}</div>` : '';
+  return `<figure data-id="${p.id}"><div class="tile ${p.full || p.detail ? 'can' : ''}">
+      ${p.full ? '' : shapes[p.id] ? `<img class="shape" src="img/shape/${p.id}.jpg" alt=""><span class="vorm" title="Snelle vormweergave, geen eindrender">Vorm</span>` : '<div class="ph">nog niet gerenderd</div>'}
+      <img class="full ${p.full ? 'on' : ''}" ${p.full ? `src="${src(p, c0, 'full')}"` : ''} alt="">
+      <img class="detail ${p.detail ? 'ok' : ''}" ${p.detail ? `src="${src(p, c0, 'detail')}"` : ''} alt="">
+      <div class="badges"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span><span class="right">${right}</span></div>
+      ${sw}</div>
+    <figcaption><span class="name">${p.name}</span><span class="meta">${p.size || ''}</span></figcaption></figure>`;
+}
+
+function render() {
+  chips();
+  let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)));
+  const done = products.filter(p => state(p) === 'done').length;
+  document.getElementById('count').textContent = `${list.length} van ${products.length} producten · ${done} klaar`;
+  const g = document.getElementById('grid'); let html = '', last = null;
+  for (const p of list) { if (p.cat !== last) html += `<div class="cat">${p.cat}</div>`; last = p.cat; html += tile(p); }
+  g.innerHTML = html || '<div class="empty">Geen producten met deze filters.</div>';
+}
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]'), f = e.target.closest('[data-flag]'), s = e.target.closest('.sw'), k = e.target.closest('#cols button');
+  if (c) { const v = c.dataset.cat; if (!v) catSel.clear(); else catSel.has(v) ? catSel.delete(v) : catSel.add(v); render(); }
+  if (f) { const v = f.dataset.flag; flagSel.has(v) ? flagSel.delete(v) : flagSel.add(v);
+           if (v === '3d') flagSel.delete('no3d'); if (v === 'no3d') flagSel.delete('3d'); render(); }
+  if (s) { const fig = s.closest('figure'), p = products.find(x => x.id === fig.dataset.id), col = s.dataset.c;
+           fig.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === s));
+           const full = fig.querySelector('.full'), det = fig.querySelector('.detail');
+           exists(src(p, col, 'full')).then(ok => { full.classList.toggle('on', ok); if (ok) full.src = src(p, col, 'full'); });
+           exists(src(p, col, 'detail')).then(ok => { det.classList.toggle('ok', ok); if (ok) det.src = src(p, col, 'detail'); }); }
+  if (k) { setCols(k.dataset.c); }
+});
+function setCols(n) { document.getElementById('grid').style.setProperty('--cols', n); store.set('ov_cols', n);
+  document.querySelectorAll('#cols button').forEach(b => b.classList.toggle('on', b.dataset.c === String(n))); }
+
+// click a finished tile: big view. Totaal/Detail switch, colour dots, arrows (or ← →) through the visible products, Esc closes,
+// click the image for 100% (scroll to look around)
+const lb = { p:null, c:null, k:'full', list:[] };
+const has = (p, c, k) => files.has(src(p, c, k));
+function lbShow() {
+  const { p, c } = lb; if (!has(p, c, lb.k)) lb.k = has(p, c, 'full') ? 'full' : 'detail';
+  const img = document.getElementById('lbimg'), box = document.getElementById('lbi');
+  const fin = has(p, c, lb.k), alt = fin ? '' : shapes[p.id] ? ' · vorm, nog niet gerenderd' : ' · nog niet gerenderd';
+  img.classList.remove('zoom'); box.classList.remove('zoomed');
+  img.src = fin ? src(p, c, lb.k) : shapes[p.id] ? `img/shape/${p.id}.jpg` : '';
+  img.style.visibility = img.getAttribute('src') ? '' : 'hidden';
+  document.getElementById('lbt').innerHTML = `${p.name}<span>${p.size || ''} · ${(COLORS[c] || [c])[0]}${alt}</span>`;
+  document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; });
+  document.getElementById('lbsw').innerHTML = p.colors.length > 1 ? `<div class="swatches">${p.colors.map(x =>
+    `<button class="sw ${x === c ? 'on' : ''}" data-lc="${x}" style="--c:${(COLORS[x] || [x, '#999'])[1]};${has(p, x, 'full') || has(p, x, 'detail') ? '' : 'opacity:.3'}" title="${(COLORS[x] || [x])[0]}"></button>`).join('')}</div>` : '';
+}
+function lbOpen(fig) {
+  const p = products.find(x => x.id === fig.dataset.id), on = fig.querySelector('.sw.on');
+  let c = on ? on.dataset.c : p.colors[0] || 'grijs';
+  if (!has(p, c, 'full') && !has(p, c, 'detail')) c = p.colors.find(x => has(p, x, 'full') || has(p, x, 'detail')) || c;   // first colour that has an image
+  lb.list = [...document.querySelectorAll('#grid figure')].map(f => products.find(x => x.id === f.dataset.id));
+  Object.assign(lb, { p, c, k:'full' }); lbShow(); document.getElementById('lb').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function lbClose() { document.getElementById('lb').classList.remove('on'); document.body.style.overflow = ''; }
+function lbStep(d) { const n = lb.list.length; if (!n) return; let i = lb.list.indexOf(lb.p);
+  lb.p = lb.list[(i + d + n) % n]; const P = lb.p; lb.c = P.colors.find(x => has(P, x, 'full') || has(P, x, 'detail')) || P.colors[0] || 'grijs'; lbShow(); }
+document.getElementById('lb').addEventListener('click', e => {
+  const k = e.target.closest('#lbk button'), sw = e.target.closest('[data-lc]'), nav = e.target.closest('.lb-nav');
+  if (k && !k.disabled) { lb.k = k.dataset.k; lbShow(); }
+  else if (sw) { lb.c = sw.dataset.lc; lbShow(); }
+  else if (nav) lbStep(+nav.dataset.d);
+  else if (e.target.id === 'lbimg') { e.target.classList.toggle('zoom'); document.getElementById('lbi').classList.toggle('zoomed'); }
+  else if (e.target.id === 'lbx' || e.target.id === 'lbi') lbClose();
+  e.stopPropagation();
+});
+document.getElementById('grid').addEventListener('click', e => {
+  if (e.target.closest('.sw')) return; const t = e.target.closest('.tile'); if (t) lbOpen(t.closest('figure'));
+});
+document.addEventListener('keydown', e => { if (!document.getElementById('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbStep(-1); if (e.key === 'ArrowRight') lbStep(1); });
+
+async function poll() {
+  try { const r = await fetch('render_status.json', { cache:'no-store' }); status = r.ok ? await r.json() : { out:null }; } catch(e) { status = { out:null }; }
+  // the render script reports its output name; map it to a product
+  status.renders = status.out ? products.filter(p => (p.outs || []).some(o => status.out.startsWith(o))).map(p => p.id) : [];
+  // final renders on the PC: site/queue_status.json, written + pushed by render_final.sh, pulled here automatically
+  try { const r = await fetch('queue_status.json', { cache:'no-store' }); queue = r.ok ? await r.json() : null; } catch(e) { queue = null; }
+  // the Mac renders too at night (Tiago 2026-12-07): its own status file; shown only while it is busy (updated < 3 h ago)
+  try { const r = await fetch('queue_status_mac.json', { cache:'no-store' }); qmac = r.ok ? await r.json() : null; } catch(e) { qmac = null; }
+  if (qmac && (!qmac.current || Date.now() / 1000 - qmac.updated > 3 * 3600)) qmac = null;
+  if (queue && qmac) queue.queued = queue.queued.filter(q => !(q.id === qmac.current.id && q.colour === qmac.current.colour && q.kind === qmac.current.kind));
+  const now = document.getElementById('now');
+  const KIND = { full:'totaal', detail:'detail' }, PASS = { mask:'masker', beauty:'render', clean:'schoon', finishing:'afwerking', shadow_beauty:'schaduw', shadow_clean:'schaduw schoon' };
+  const nq = queue ? queue.queued.length : 0, wait = nq ? ` · ${nq} in wachtrij` : '';
+  const ago = t => Math.round((Date.now() / 1000 - t) / 60);
+  const line = (who, q, tail) => { const c = q.current, p = products.find(x => x.id === c.id);
+    const stale = ago(q.updated) > 90 ? ` · <span title="De ${who} heeft al lang niets gemeld">laatste melding ${ago(q.updated)} min geleden</span>` : '';
+    return `<span class="pulse"></span><span>${who} rendert nu: <b>${p ? p.name + ' ' + (p.size || '') : c.id}</b> · ${(COLORS[c.colour] || [c.colour])[0]} · ${KIND[c.kind] || c.kind} · ${PASS[c.pass] || c.pass} · ${ago(c.since)} min${tail}${stale}</span>`; };
+  const busy = [queue && queue.current ? line('PC', queue, qmac ? '' : wait) : '', qmac ? line('Mac', qmac, wait) : ''].filter(Boolean);
+  if (busy.length) { now.innerHTML = busy.map(h => `<div style="display:flex;align-items:center;gap:10px;justify-content:flex-end">${h}</div>`).join('');
+    now.style.flexDirection = 'column'; now.style.alignItems = 'flex-end'; return; }
+  now.style.flexDirection = '';
+  if (status.out) { const p = products.find(x => status.renders.includes(x.id)); const min = Math.round((Date.now() / 1000 - status.since) / 60);
+    now.innerHTML = `<span class="pulse"></span>Rendert nu: <b>${p ? p.name + ' ' + (p.size || '') : status.out}</b> · ${status.pass}${min ? ' · ' + min + ' min' : ''}`; }
+  else now.textContent = nq ? `Geen render bezig${wait}` + (queue.failed.length ? ` · ${queue.failed.length} mislukt` : '') : 'Geen render bezig · wachtrij leeg';
+}
+
+(async () => {
+  products = await (await fetch('products.json', { cache:'no-store' })).json();
+  const c = store.get('ov_cols'); if (c) setCols(c);
+  await listShapes(); await probe(); await poll(); render();
+  // every 10 s: render status + which final images exist; redraw only when something changed
+  setInterval(async () => { const before = JSON.stringify([status, queue, qmac, products.map(p => [p.full, p.detail])]);
+    await poll(); await probe();
+    if (JSON.stringify([status, queue, qmac, products.map(p => [p.full, p.detail])]) !== before) render(); }, 10000);
+})();
+</script>
+</body>
+</html>
