@@ -173,7 +173,7 @@ function render() {
   chips();
   let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)));
   const done = products.filter(p => state(p) === 'done').length;
-  document.getElementById('count').textContent = `${list.length} van ${products.length} producten · ${done} klaar`;
+  document.getElementById('count').textContent = `${list.length} van ${products.length} producten`;
   const g = document.getElementById('grid'); let html = '', last = null;
   for (const p of list) { if (p.cat !== last) html += `<div class="cat">${p.cat}</div>`; last = p.cat; html += tile(p); }
   g.innerHTML = html || '<div class="empty">Geen producten met deze filters.</div>';
