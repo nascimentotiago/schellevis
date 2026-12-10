@@ -46,7 +46,7 @@
   .badges { position:absolute; left:10px; right:10px; top:10px; display:flex; justify-content:space-between; align-items:flex-start; z-index:2; pointer-events:none; }
   .b3d { font:600 10px/1 Inter, system-ui, sans-serif; letter-spacing:.04em; padding:5px 6px; border-radius:6px; background:var(--ink); color:#fff; }
   .b3d.no { opacity:.2; }
-  .right { display:flex; gap:6px; align-items:center; }
+  .right { display:flex; gap:6px; align-items:center; margin-left:auto; }
   .chk { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:#fff; }
   .chk svg { width:12px; height:12px; stroke:var(--ink); stroke-width:2.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   .chk.done { background:var(--ink); }
@@ -83,18 +83,30 @@
   .lb-nav.prev { left:16px; } .lb-nav.next { right:16px; }
   .lb-img.zoomed .lb-nav { display:none; }
   .lb .swatches { position:static; background:rgba(40,40,38,.06); }
+  /* flags for the client meeting (Tiago 2026-12-10): mark an image to discuss; stored in the browser + in the link */
+  .flag { pointer-events:auto; flex:none; width:28px; height:28px; border-radius:50%; border:0; padding:0; cursor:pointer; display:grid; place-items:center;
+          background:rgba(255,255,255,.8); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:background .15s, transform .15s; }
+  .flag:hover { background:#fff; transform:scale(1.06); }
+  .flag svg { width:14px; height:14px; stroke:var(--ink); stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .flag.on { background:#d9402b; } .flag.on svg { stroke:#fff; fill:#fff; }
+  figure.flagged .tile::after { content:''; position:absolute; inset:0; z-index:3; border:2px solid #d9402b; border-radius:14px; pointer-events:none; }
+  .lb .flag { width:34px; height:34px; background:rgba(40,40,38,.06); } .lb .flag:hover { background:rgba(40,40,38,.11); }
+  .lb .flag.on { background:#d9402b; }
+  .chip.marked.on { background:#d9402b; }
+  .hint { color:var(--muted); font-size:13px; margin-top:6px; display:flex; align-items:center; gap:6px; }
+  .hint svg { width:13px; height:13px; stroke:currentColor; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   .empty { grid-column:1 / -1; color:var(--muted); font-size:14px; padding:40px 0; }
   @media (max-width:1300px) { .grid { --cols:4 !important; } }
   @media (max-width:900px) { .grid { --cols:2 !important; gap:20px 14px; } .wrap { padding:32px 16px 64px; } .cols { display:none; } }
 </style>
-<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued { display:none !important; }</style>
+<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued, .chk, .sw svg, .vorm { display:none !important; }</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="now" id="now"></div></header>
   <div class="head">
-    <div><h1>Productbeelden</h1><div class="count" id="count"></div></div>
-    <div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div>
+    <div><h1>Productbeelden</h1><div class="count" id="count"></div><div class="hint" id="hint"></div></div>
+    <div style="display:flex;gap:10px;align-items:center"><button class="chip marked" id="marked" style="display:none"></button><div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div></div>
   </div>
   <div class="bar" id="cats"></div>
   <div class="bar" id="flags"></div>
@@ -102,15 +114,27 @@
 </div>
 <div class="lb" id="lb"><div class="lb-bar"><div class="lb-title" id="lbt"></div>
   <div class="lb-ctl"><div id="lbsw"></div><div class="cols" id="lbk"><button data-k="full">Totaal</button><button data-k="detail">Detail</button></div>
-  <button class="lb-x" id="lbx" aria-label="Sluiten">&times;</button></div></div>
+  <button class="flag" id="lbf" title="Markeren voor bespreking" aria-label="Markeren"></button><button class="lb-x" id="lbx" aria-label="Sluiten">&times;</button></div></div>
   <div class="lb-img" id="lbi"><button class="lb-nav prev" data-d="-1" aria-label="Vorige">&#8249;</button><img id="lbimg" alt=""><button class="lb-nav next" data-d="1" aria-label="Volgende">&#8250;</button></div></div>
 <script>
 const COLORS = { grijs:['Grijs','#a6a2a0'], antraciet:['Antraciet','#6a6969'], carbon:['Carbon','#4f4f4f'], creme:['Crème','#ddd2c8'],
                  roodbruin:['Roodbruin','#7a5247'], taupe:['Taupe','#605652'], zwart:['Zwart','#2f2f2f'], wit:['Wit','#eeece8'], bruin:['Bruin','#6b5244'] };
 const light = c => ['creme', 'wit'].includes(c);
+const FLAG = '<svg viewBox="0 0 16 16"><path d="M3.5 14.5V2M3.5 2.5h9l-2.2 3.25 2.2 3.25h-9"/></svg>';
 const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.4 2.4 5.2-5.4"/></svg>';
 let products = [], status = { out:null }, queue = null, qmac = null, catSel = new Set(), flagSel = new Set();
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+// flags: kept in this browser and in the page link (#gemarkeerd=id,id), so a copied link carries them
+let flagged = new Set(JSON.parse(store.get('ov_flagged') || '[]')), markedOnly = false;
+{ const m = decodeURIComponent(location.hash).match(/gemarkeerd=([^&]*)/); if (m) m[1].split(',').filter(Boolean).forEach(x => flagged.add(x)); }
+function saveFlags() { store.set('ov_flagged', JSON.stringify([...flagged]));
+  history.replaceState(null, '', flagged.size ? '#gemarkeerd=' + [...flagged].join(',') : location.pathname + location.search); }
+function markedChip() { const b = document.getElementById('marked'), n = products.filter(p => flagged.has(p.id)).length;
+  if (!n) markedOnly = false; b.style.display = n ? '' : 'none'; b.classList.toggle('on', markedOnly);
+  b.innerHTML = `Gemarkeerd<span class="n">${n}</span>`; }
+function toggleFlag(id) { flagged.has(id) ? flagged.delete(id) : flagged.add(id); saveFlags();
+  document.querySelectorAll(`figure[data-id="${id}"]`).forEach(f => { f.classList.toggle('flagged', flagged.has(id)); f.querySelector('.flag').classList.toggle('on', flagged.has(id)); });
+  if (lb.p && lb.p.id === id) lbFlag(); markedChip(); if (markedOnly) render(); }
 
 // final images: img/final/<id>_<colour>_full.jpg and _detail.jpg (render_final writes them); a product is done when the
 // first colour has both
@@ -156,22 +180,24 @@ function tile(p) {
   const st = state(p), c0 = p.colors[0] || 'grijs';
   const right = st === 'rendering' ? `<span class="rendering"><span class="pulse"></span>Rendert</span>`
               : st === 'queued' ? `<span class="queued">In wachtrij</span>`
-              : st === 'done' ? `<span class="chk done" title="${p.colors.length > 1 ? 'Alle kleuren klaar' : 'Totaal + detail klaar'}">${CHECK}</span>`
+              : st === 'done' ? `<span class="chk done" >${CHECK}</span>`
               : st === 'half' && p.colors.length <= 1 ? `<span class="chk half" title="${p.colors.length > 1 ? 'Niet alle kleuren klaar' : (p.full ? 'Totaal' : 'Detail') + ' klaar'}">${CHECK}</span>` : '';
   const sw = p.colors.length > 1 ? `<div class="swatches">${p.colors.map((c, i) =>
-      `<button class="sw ${i ? '' : 'on'} ${p.cdone[c] && !p.all ? 'ok' : ''} ${light(c) ? 'lt' : ''}" data-c="${c}" style="--c:${(COLORS[c] || [c, '#999'])[1]}" title="${(COLORS[c] || [c])[0]}${p.cdone[c] ? ' · klaar' : ''}" aria-label="${(COLORS[c] || [c])[0]}">${CHECK}</button>`).join('')}</div>` : '';
-  return `<figure data-id="${p.id}"><div class="tile ${p.full || p.detail ? 'can' : ''}">
+      `<button class="sw ${i ? '' : 'on'} ${p.cdone[c] && !p.all ? 'ok' : ''} ${light(c) ? 'lt' : ''}" data-c="${c}" style="--c:${(COLORS[c] || [c, '#999'])[1]}" title="${(COLORS[c] || [c])[0]}" aria-label="${(COLORS[c] || [c])[0]}">${CHECK}</button>`).join('')}</div>` : '';
+  return `<figure data-id="${p.id}" class="${flagged.has(p.id) ? 'flagged' : ''}"><div class="tile ${p.full || p.detail ? 'can' : ''}">
       ${p.full ? '' : shapes[p.id] ? `<img class="shape" src="img/shape/${p.id}.jpg" alt=""><span class="vorm" title="Snelle vormweergave, geen eindrender">Vorm</span>` : '<div class="ph">nog niet gerenderd</div>'}
       <img class="full ${p.full ? 'on' : ''}" ${p.full ? `src="${src(p, c0, 'full')}"` : ''} alt="">
       <img class="detail ${p.detail ? 'ok' : ''}" ${p.detail ? `src="${src(p, c0, 'detail')}"` : ''} alt="">
-      <div class="badges"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span><span class="right">${right}</span></div>
+      <div class="badges"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span><span class="right">${right}<button class="flag ${flagged.has(p.id) ? 'on' : ''}" data-fl="${p.id}" title="Markeren voor bespreking" aria-label="Markeren">${FLAG}</button></span></div>
       ${sw}</div>
     <figcaption><span class="name">${p.name}</span><span class="meta">${p.size || ''}</span></figcaption></figure>`;
 }
 
 function render() {
   chips();
-  let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)));
+  let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)) && (!markedOnly || flagged.has(p.id)));
+  markedChip();
+  document.getElementById('hint').innerHTML = `${FLAG}Klik op de vlag om een product te markeren voor bespreking`;
   const done = products.filter(p => state(p) === 'done').length;
   document.getElementById('count').textContent = `${list.length} van ${products.length} producten`;
   const g = document.getElementById('grid'); let html = '', last = null;
@@ -180,6 +206,8 @@ function render() {
 }
 
 document.addEventListener('click', e => {
+  const fl = e.target.closest('[data-fl]'); if (fl) { toggleFlag(fl.dataset.fl); return; }
+  if (e.target.closest('#marked')) { markedOnly = !markedOnly; render(); return; }
   const c = e.target.closest('[data-cat]'), f = e.target.closest('[data-flag]'), s = e.target.closest('.sw'), k = e.target.closest('#cols button');
   if (c) { const v = c.dataset.cat; if (!v) catSel.clear(); else catSel.has(v) ? catSel.delete(v) : catSel.add(v); render(); }
   if (f) { const v = f.dataset.flag; flagSel.has(v) ? flagSel.delete(v) : flagSel.add(v);
@@ -205,11 +233,13 @@ function lbShow() {
   img.classList.remove('zoom'); box.classList.remove('zoomed');
   img.src = fin ? src(p, c, lb.k) : shapes[p.id] ? `img/shape/${p.id}.jpg` : '';
   img.style.visibility = img.getAttribute('src') ? '' : 'hidden';
+  lbFlag();
   document.getElementById('lbt').innerHTML = `${p.name}<span>${p.size || ''} · ${(COLORS[c] || [c])[0]}${alt}</span>`;
   document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; });
   document.getElementById('lbsw').innerHTML = p.colors.length > 1 ? `<div class="swatches">${p.colors.map(x =>
     `<button class="sw ${x === c ? 'on' : ''}" data-lc="${x}" style="--c:${(COLORS[x] || [x, '#999'])[1]};${has(p, x, 'full') || has(p, x, 'detail') ? '' : 'opacity:.3'}" title="${(COLORS[x] || [x])[0]}"></button>`).join('')}</div>` : '';
 }
+function lbFlag() { const b = document.getElementById('lbf'); b.innerHTML = FLAG; b.classList.toggle('on', flagged.has(lb.p.id)); }
 function lbOpen(fig) {
   const p = products.find(x => x.id === fig.dataset.id), on = fig.querySelector('.sw.on');
   let c = on ? on.dataset.c : p.colors[0] || 'grijs';
@@ -222,6 +252,7 @@ function lbStep(d) { const n = lb.list.length; if (!n) return; let i = lb.list.i
   lb.p = lb.list[(i + d + n) % n]; const P = lb.p; lb.c = P.colors.find(x => has(P, x, 'full') || has(P, x, 'detail')) || P.colors[0] || 'grijs'; lbShow(); }
 document.getElementById('lb').addEventListener('click', e => {
   const k = e.target.closest('#lbk button'), sw = e.target.closest('[data-lc]'), nav = e.target.closest('.lb-nav');
+  if (e.target.closest('#lbf')) { toggleFlag(lb.p.id); e.stopPropagation(); return; }
   if (k && !k.disabled) { lb.k = k.dataset.k; lbShow(); }
   else if (sw) { lb.c = sw.dataset.lc; lbShow(); }
   else if (nav) lbStep(+nav.dataset.d);
@@ -230,7 +261,7 @@ document.getElementById('lb').addEventListener('click', e => {
   e.stopPropagation();
 });
 document.getElementById('grid').addEventListener('click', e => {
-  if (e.target.closest('.sw')) return; const t = e.target.closest('.tile'); if (t) lbOpen(t.closest('figure'));
+  if (e.target.closest('.sw') || e.target.closest('.flag')) return; const t = e.target.closest('.tile'); if (t) lbOpen(t.closest('figure'));
 });
 document.addEventListener('keydown', e => { if (!document.getElementById('lb').classList.contains('on')) return;
   if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbStep(-1); if (e.key === 'ArrowRight') lbStep(1); });
