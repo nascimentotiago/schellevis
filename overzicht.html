@@ -13,6 +13,8 @@
   .wrap { max-width:1680px; margin:0 auto; padding:56px 48px 96px; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:48px; }
   .logo { display:block; height:40px; width:auto; }
+  .topr { display:flex; align-items:center; gap:20px; min-width:0; }
+  .chip.fb-btn { font-size:15px; padding:13px 20px; gap:9px; } .chip.fb-btn svg { width:17px; height:17px; }
   .now { display:flex; align-items:center; gap:10px; min-width:0; text-align:right; line-height:1.4; font-size:13px; color:var(--muted); min-height:32px; }
   .now b { color:var(--ink); font-weight:500; }
   .pulse { flex:none; width:8px; height:8px; border-radius:50%; background:#e0602b; animation:pulse 1.4s ease-in-out infinite; }
@@ -22,6 +24,8 @@
   .count { color:var(--muted); font-size:14px; margin-top:6px; font-variant-numeric:tabular-nums; }
   .bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
   .bar + .bar { margin-bottom:28px; }
+  #cats.short { margin-bottom:28px; } #flags.short { display:none; }
+  .chip.more { background:transparent; box-shadow:inset 0 0 0 1px rgba(40,40,38,.14); }
   .chip { border:0; font:500 13px/1 Inter, system-ui, sans-serif; color:var(--ink); background:rgba(40,40,38,.06); padding:9px 13px;
           border-radius:999px; cursor:pointer; transition:background .15s, color .15s; white-space:nowrap; }
   .chip:hover { background:rgba(40,40,38,.11); }
@@ -80,8 +84,13 @@
   .lb-img:not(.zoomed) img { cursor:zoom-in; }
   .lb-nav { position:absolute; top:50%; transform:translateY(-50%); border:0; background:#fff; width:42px; height:42px; border-radius:50%;
             box-shadow:0 1px 3px rgba(0,0,0,.12); font:400 20px/1 Inter, system-ui, sans-serif; cursor:pointer; color:var(--ink); }
+  .lb-nav { z-index:2; }
   .lb-nav.prev { left:16px; } .lb-nav.next { right:16px; }
   .lb-img.zoomed .lb-nav { display:none; }
+  #lb3d { position:absolute; inset:0; display:none; cursor:grab; touch-action:none; }
+  #lb3d:active { cursor:grabbing; } #lb3d canvas { display:block; width:100%; height:100%; }
+  #lb3d .l3 { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; pointer-events:none; }
+  .lb-img.is3d img { display:none; } .lb-img.is3d #lb3d { display:block; }
   .lb .swatches { position:static; background:rgba(40,40,38,.06); }
   /* flags for the client meeting (Tiago 2026-12-10): mark an image to discuss; stored in the browser + in the link */
   .flag { pointer-events:auto; flex:none; width:28px; height:28px; border-radius:50%; border:0; padding:0; cursor:pointer; display:grid; place-items:center;
@@ -99,34 +108,34 @@
   @media (max-width:1300px) { .grid { --cols:4 !important; } }
   @media (max-width:900px) { .grid { --cols:2 !important; gap:20px 14px; } .wrap { padding:32px 16px 64px; } .cols { display:none; } }
 </style>
-<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued, .chk, .sw svg, .vorm { display:none !important; }</style>
+<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued, .chk, .sw svg, .vorm { display:none !important; } #cats { margin-bottom:28px !important; }</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="now" id="now"></div></header>
+  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="topr"><div class="now" id="now"></div><button class="chip fb-btn" id="fbopen"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Feedback</button></div></header>
   <div class="head">
     <div><h1>Productbeelden</h1><div class="count" id="count"></div></div>
-    <div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div>
+    <div style="display:flex;gap:10px;align-items:center"><div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div></div>
   </div>
   <div class="bar" id="cats"></div>
   <div class="bar" id="flags"></div>
   <main class="grid" id="grid"></main>
 </div>
 <div class="lb" id="lb"><div class="lb-bar"><div class="lb-title" id="lbt"></div>
-  <div class="lb-ctl"><div id="lbsw"></div><div class="cols" id="lbk"><button data-k="full">Totaal</button><button data-k="detail">Detail</button></div>
-  <button class="flag" id="lbf" title="Markeren voor bespreking" aria-label="Markeren"></button><button class="lb-x" id="lbx" aria-label="Sluiten">&times;</button></div></div>
-  <div class="lb-img" id="lbi"><button class="lb-nav prev" data-d="-1" aria-label="Vorige">&#8249;</button><img id="lbimg" alt=""><button class="lb-nav next" data-d="1" aria-label="Volgende">&#8250;</button></div></div>
+  <div class="lb-ctl"><div id="lbsw"></div><div class="cols" id="lbk"><button data-k="full">Totaal</button><button data-k="detail">Detail</button><button data-k="3d">3D</button></div>
+  <button class="lbc" id="lbc" title="Opmerking over dit product" aria-label="Opmerking"></button><button class="lb-x" id="lbx" aria-label="Sluiten">&times;</button></div></div>
+  <div class="lb-img" id="lbi"><button class="lb-nav prev" data-d="-1" aria-label="Vorige">&#8249;</button><img id="lbimg" alt=""><div id="lb3d"></div><button class="lb-nav next" data-d="1" aria-label="Volgende">&#8250;</button></div></div>
 <script>
 const COLORS = { grijs:['Grijs','#a6a2a0'], antraciet:['Antraciet','#6a6969'], carbon:['Carbon','#4f4f4f'], creme:['Crème','#ddd2c8'],
                  roodbruin:['Roodbruin','#7a5247'], taupe:['Taupe','#605652'], zwart:['Zwart','#2f2f2f'], wit:['Wit','#eeece8'], bruin:['Bruin','#6b5244'] };
 const light = c => ['creme', 'wit'].includes(c);
 const FLAG = '<svg viewBox="0 0 16 16"><path d="M3.5 14.5V2M3.5 2.5h9l-2.2 3.25 2.2 3.25h-9"/></svg>';
 const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.4 2.4 5.2-5.4"/></svg>';
+let fbOnly = false;   // 'Met feedback' chip
 let products = [], status = { out:null }, queue = null, qmac = null, catSel = new Set(), flagSel = new Set();
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
 // flags: kept in this browser and in the page link (#gemarkeerd=id,id), so a copied link carries them
-let flagged = new Set(JSON.parse(store.get('ov_flagged') || '[]')), markedOnly = false;
-{ const m = decodeURIComponent(location.hash).match(/gemarkeerd=([^&]*)/); if (m) m[1].split(',').filter(Boolean).forEach(x => flagged.add(x)); }
+let flagged = new Set(), markedOnly = false;   // flags removed (Tiago 2026-12-10)
 function saveFlags() { store.set('ov_flagged', JSON.stringify([...flagged]));
   history.replaceState(null, '', flagged.size ? '#gemarkeerd=' + [...flagged].join(',') : location.pathname + location.search); }
 function markedChip() { const b = document.getElementById('marked'); if (!b) return; const n = products.filter(p => flagged.has(p.id)).length;
@@ -164,13 +173,16 @@ const state = p => [queue, qmac].some(q => q && q.current && q.current.id === p.
                  : p.all ? 'done' : queue && inq(p, queue.queued) ? 'queued'
                  : p.any ? 'half' : 'todo';
 
+let chipsOpen = localStorage.getItem('chipsOpen') === '1';   // Tiago 2026-12-10: categories + status chips collapsed by default
 function chips() {
   const cats = [...new Set(products.map(p => p.cat))];
   const n = f => products.filter(f).length;
   const nm = products.filter(p => flagged.has(p.id)).length; if (!nm) markedOnly = false;
   document.getElementById('cats').innerHTML = `<button class="chip ${catSel.size || markedOnly ? '' : 'on'}" data-cat="">Alles<span class="n">${products.length}</span></button>` +
-    `<button class="chip marked ${markedOnly ? 'on' : ''}" id="marked">Gemarkeerd<span class="n">${nm}</span></button>` +
-    cats.map(c => `<button class="chip ${catSel.has(c) ? 'on' : ''}" data-cat="${c}">${c}<span class="n">${n(p => p.cat === c)}</span></button>`).join('');
+    `<button class="chip fbf ${fbOnly ? 'on' : ''}" id="fbonly">Met feedback<span class="n">${n(p => window.fb && fb.count(p.id))}</span></button>` +
+    cats.filter(c => chipsOpen || catSel.has(c)).map(c => `<button class="chip ${catSel.has(c) ? 'on' : ''}" data-cat="${c}">${c}<span class="n">${n(p => p.cat === c)}</span></button>`).join('') +
+    `<button class="chip more" id="morechips">${chipsOpen ? 'Minder filters' : 'Alle filters'}</button>`;
+  document.getElementById('cats').classList.toggle('short', !chipsOpen); document.getElementById('flags').classList.toggle('short', !chipsOpen);
   const F = [['3d','Met 3D', p => p.has3d], ['no3d','Zonder 3D', p => !p.has3d], ['todo','Te doen', p => state(p) !== 'done'],
              ['rendering','Bezig', p => state(p) === 'rendering'], ['queued','In wachtrij', p => state(p) === 'queued' || (queue && inq(p, queue.queued))], ['done','Klaar', p => state(p) === 'done']];
   document.getElementById('flags').innerHTML = F.map(([k, l, f]) => `<button class="chip ${flagSel.has(k) ? 'on' : ''}" data-flag="${k}">${l}<span class="n">${n(f)}</span></button>`).join('');
@@ -185,18 +197,18 @@ function tile(p) {
               : st === 'half' && p.colors.length <= 1 ? `<span class="chk half" title="${p.colors.length > 1 ? 'Niet alle kleuren klaar' : (p.full ? 'Totaal' : 'Detail') + ' klaar'}">${CHECK}</span>` : '';
   const sw = p.colors.length > 1 ? `<div class="swatches">${p.colors.map((c, i) =>
       `<button class="sw ${i ? '' : 'on'} ${p.cdone[c] && !p.all ? 'ok' : ''} ${light(c) ? 'lt' : ''}" data-c="${c}" style="--c:${(COLORS[c] || [c, '#999'])[1]}" title="${(COLORS[c] || [c])[0]}" aria-label="${(COLORS[c] || [c])[0]}">${CHECK}</button>`).join('')}</div>` : '';
-  return `<figure data-id="${p.id}" class="${flagged.has(p.id) ? 'flagged' : ''}"><div class="tile ${p.full || p.detail ? 'can' : ''}">
+  return `<figure data-id="${p.id}"><div class="tile ${p.full || p.detail ? 'can' : ''}">
       ${p.full ? '' : shapes[p.id] ? `<img class="shape" src="img/shape/${p.id}.jpg" alt=""><span class="vorm" title="Snelle vormweergave, geen eindrender">Vorm</span>` : '<div class="ph">nog niet gerenderd</div>'}
       <img class="full ${p.full ? 'on' : ''}" ${p.full ? `src="${src(p, c0, 'full')}"` : ''} alt="">
       <img class="detail ${p.detail ? 'ok' : ''}" ${p.detail ? `src="${src(p, c0, 'detail')}"` : ''} alt="">
-      <div class="badges"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span><span class="right">${right}<button class="flag ${flagged.has(p.id) ? 'on' : ''}" data-fl="${p.id}" title="Markeren voor bespreking" aria-label="Markeren">${FLAG}</button></span></div>
+      <div class="badges"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span><span class="right">${right}${window.fb && fb.count(p.id) ? `<button class="fbc" data-fbc="${p.id}" title="Opmerkingen over dit product"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>${fb.count(p.id)}</button>` : ''}</span></div>
       ${sw}</div>
     <figcaption><span class="name">${p.name}</span><span class="meta">${p.size || ''}</span></figcaption></figure>`;
 }
 
 function render() {
   chips();
-  let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)) && (!markedOnly || flagged.has(p.id)));
+  let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)) && (!markedOnly || flagged.has(p.id)) && (!fbOnly || (window.fb && fb.count(p.id))));
   markedChip();
   const done = products.filter(p => state(p) === 'done').length;
   document.getElementById('count').textContent = `${list.length} van ${products.length} producten`;
@@ -208,6 +220,9 @@ function render() {
 document.addEventListener('click', e => {
   const fl = e.target.closest('[data-fl]'); if (fl) { toggleFlag(fl.dataset.fl); return; }
   if (e.target.closest('#marked')) { markedOnly = !markedOnly; render(); return; }
+  if (e.target.closest('#fbonly')) { fbOnly = !fbOnly; render(); return; }
+  if (e.target.closest('#morechips')) { chipsOpen = !chipsOpen; localStorage.setItem('chipsOpen', chipsOpen ? '1' : '0'); render(); return; }
+  const fc = e.target.closest('[data-fbc]'); if (fc) { lbOpen(fc.closest('figure')); fb.open({ product:fc.dataset.fbc, colour:lb.c, focus:fc.dataset.fbc }); fb.lb(lb); return; }
   const c = e.target.closest('[data-cat]'), f = e.target.closest('[data-flag]'), s = e.target.closest('.sw'), k = e.target.closest('#cols button');
   if (c) { const v = c.dataset.cat; if (!v) { catSel.clear(); markedOnly = false; } else catSel.has(v) ? catSel.delete(v) : catSel.add(v); render(); }
   if (f) { const v = f.dataset.flag; flagSel.has(v) ? flagSel.delete(v) : flagSel.add(v);
@@ -224,22 +239,28 @@ function setCols(n) { document.getElementById('grid').style.setProperty('--cols'
 
 // click a finished tile: big view. Totaal/Detail switch, colour dots, arrows (or ← →) through the visible products, Esc closes,
 // click the image for 100% (scroll to look around)
-const lb = { p:null, c:null, k:'full', list:[] };
-const has = (p, c, k) => files.has(src(p, c, k));
+const lb = { p:null, c:null, k:'full', list:[] }; window.lbRef = lb; window.COLORS = COLORS;
+// feedback panel: click a category on a comment = show only that category in the grid
+window.ovShowCat = c => { if (lb.p) lbClose(); catSel = new Set(c ? [c] : []); markedOnly = false; fbOnly = false; render();
+  document.getElementById('cats').scrollIntoView({ behavior:'smooth', block:'start' }); };
+let m3d = {}; fetch('model3d/index.json', { cache:'no-store' }).then(r => r.ok ? r.json() : {}).then(j => { m3d = j; }).catch(() => {});
+const has = (p, c, k) => k === '3d' ? !!m3d[p.id] : files.has(src(p, c, k));
 function lbShow() {
-  const { p, c } = lb; if (!has(p, c, lb.k)) lb.k = has(p, c, 'full') ? 'full' : 'detail';
+  const { p } = lb; if (!has(p, lb.c, lb.k)) lb.k = has(p, lb.c, 'full') ? 'full' : 'detail';
+  const is3 = lb.k === '3d', c = is3 ? 'grijs' : lb.c;   // 3D: grijs only (Tiago 2026-12-10)
+  document.getElementById('lbi').classList.toggle('is3d', is3); is3 ? window.v3d && v3d.show(p.id) : window.v3d && v3d.hide();
   const img = document.getElementById('lbimg'), box = document.getElementById('lbi');
   const fin = has(p, c, lb.k), alt = fin ? '' : shapes[p.id] ? ' · vorm, nog niet gerenderd' : ' · nog niet gerenderd';
   img.classList.remove('zoom'); box.classList.remove('zoomed');
-  img.src = fin ? src(p, c, lb.k) : shapes[p.id] ? `img/shape/${p.id}.jpg` : '';
+  if (!is3) img.src = fin ? src(p, c, lb.k) : shapes[p.id] ? `img/shape/${p.id}.jpg` : '';
   img.style.visibility = img.getAttribute('src') ? '' : 'hidden';
-  lbFlag();
+  lbFlag(); window.fb && fb.lb(lb);
   document.getElementById('lbt').innerHTML = `${p.name}<span>${p.size || ''} · ${(COLORS[c] || [c])[0]}${alt}</span>`;
   document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; });
-  document.getElementById('lbsw').innerHTML = p.colors.length > 1 ? `<div class="swatches">${p.colors.map(x =>
+  document.getElementById('lbsw').innerHTML = p.colors.length > 1 && !is3 ? `<div class="swatches">${p.colors.map(x =>
     `<button class="sw ${x === c ? 'on' : ''}" data-lc="${x}" style="--c:${(COLORS[x] || [x, '#999'])[1]};${has(p, x, 'full') || has(p, x, 'detail') ? '' : 'opacity:.3'}" title="${(COLORS[x] || [x])[0]}"></button>`).join('')}</div>` : '';
 }
-function lbFlag() { const b = document.getElementById('lbf'); b.innerHTML = FLAG; b.classList.toggle('on', flagged.has(lb.p.id)); }
+function lbFlag() {}   // flags removed (Tiago 2026-12-10)
 function lbOpen(fig) {
   const p = products.find(x => x.id === fig.dataset.id), on = fig.querySelector('.sw.on');
   let c = on ? on.dataset.c : p.colors[0] || 'grijs';
@@ -247,7 +268,7 @@ function lbOpen(fig) {
   lb.list = [...document.querySelectorAll('#grid figure')].map(f => products.find(x => x.id === f.dataset.id));
   Object.assign(lb, { p, c, k:'full' }); lbShow(); document.getElementById('lb').classList.add('on'); document.body.style.overflow = 'hidden';
 }
-function lbClose() { document.getElementById('lb').classList.remove('on'); document.body.style.overflow = ''; }
+function lbClose() { window.v3d && v3d.hide(); setTimeout(() => window.fb && fb.closedLb()); document.getElementById('lb').classList.remove('on'); document.body.style.overflow = ''; }
 function lbStep(d) { const n = lb.list.length; if (!n) return; let i = lb.list.indexOf(lb.p);
   lb.p = lb.list[(i + d + n) % n]; const P = lb.p; lb.c = P.colors.find(x => has(P, x, 'full') || has(P, x, 'detail')) || P.colors[0] || 'grijs'; lbShow(); }
 document.getElementById('lb').addEventListener('click', e => {
@@ -257,11 +278,12 @@ document.getElementById('lb').addEventListener('click', e => {
   else if (sw) { lb.c = sw.dataset.lc; lbShow(); }
   else if (nav) lbStep(+nav.dataset.d);
   else if (e.target.id === 'lbimg') { e.target.classList.toggle('zoom'); document.getElementById('lbi').classList.toggle('zoomed'); }
+  else if (e.target.closest('#lb3d')) {}
   else if (e.target.id === 'lbx' || e.target.id === 'lbi') lbClose();
   e.stopPropagation();
 });
 document.getElementById('grid').addEventListener('click', e => {
-  if (e.target.closest('.sw') || e.target.closest('.flag')) return; const t = e.target.closest('.tile'); if (t) lbOpen(t.closest('figure'));
+  if (e.target.closest('.sw') || e.target.closest('.flag') || e.target.closest('.fbc')) return; const t = e.target.closest('.tile'); if (t) lbOpen(t.closest('figure'));
 });
 document.addEventListener('keydown', e => { if (!document.getElementById('lb').classList.contains('on')) return;
   if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbStep(-1); if (e.key === 'ArrowRight') lbStep(1); });
@@ -293,7 +315,7 @@ async function poll() {
 }
 
 (async () => {
-  products = await (await fetch('products.json', { cache:'no-store' })).json();
+  products = await (await fetch('products.json', { cache:'no-store' })).json(); window.products = products;
   const c = store.get('ov_cols'); if (c) setCols(c);
   await listShapes(); await probe(); await poll(); render();
   // every 10 s: render status + which final images exist; redraw only when something changed
@@ -301,6 +323,104 @@ async function poll() {
     await poll(); await probe();
     if (JSON.stringify([status, queue, qmac, products.map(p => [p.full, p.detail])]) !== before) render(); }, 10000);
 })();
+</script>
+
+<script src="feedback_config.js"></script>
+<script src="feedback.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module">
+// 3D view in the big view (Tiago 2026-12-10, like the V4 curve bank): grijs only. The finals' studio light is baked per product
+// by Cycles (bake_web.sh -> model3d/<id>.*); here it is multiplied with the grijs scan, box-projected at real size. Drag = rotate,
+// no zoom (as V4).
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const box = document.getElementById('lb3d');
+let R, scene, cam, ctl, cur = null, idx = null, on = false, scan;
+const TEX_U = 2.4, TEX_V = 1.2, EXPOSURE = 2.4 * 2.35 * 1.2, AZ = 30, EL = 18, FOV = 2 * Math.atan(18 / 100) * 180 / Math.PI;
+function init() {
+  R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = EXPOSURE;
+  box.appendChild(R.domElement);
+  cam = new THREE.PerspectiveCamera(FOV, 1, 0.01, 500);
+  ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08;
+  ctl.enableZoom = false; ctl.enablePan = false; ctl.maxPolarAngle = THREE.MathUtils.degToRad(88);   // never below the floor
+  scan = new THREE.TextureLoader().load('tex/scan_grijs_2412.jpg'); scan.colorSpace = THREE.SRGBColorSpace;
+  scan.wrapS = scan.wrapT = THREE.RepeatWrapping; scan.anisotropy = R.capabilities.getMaxAnisotropy();
+  new ResizeObserver(fit).observe(box);
+  R.setAnimationLoop(() => { if (on && scene) { ctl.update(); R.render(scene, cam); } });
+}
+function boxUV(geo) {
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)); let u, v;
+    if (ay >= ax && ay >= az) { u = p.getX(i); v = p.getZ(i); } else if (ax >= az) { u = p.getZ(i); v = p.getY(i); } else { u = p.getX(i); v = p.getY(i); }
+    uv[i * 2] = u / TEX_U + 0.5; uv[i * 2 + 1] = v / TEX_V + 0.5;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+let size = [1, 1, 1];
+function fit() {
+  if (!R) return; const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+  R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+}
+function home() {   // same view as the full render (az 30, el 18); outline fills ~62% of the width / 50% of the height (V4 framing)
+  const [sx, sy, sz] = size, t = new THREE.Vector3(0, sy / 2, 0);
+  const az = THREE.MathUtils.degToRad(AZ), el = THREE.MathUtils.degToRad(EL);
+  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+  const m = new THREE.Matrix4().lookAt(dir, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)).invert(), xs = [], ys = [];
+  for (const x of [-sx / 2, sx / 2]) for (const y of [-sy / 2, sy / 2]) for (const z of [-sz / 2, sz / 2]) {
+    const q = new THREE.Vector3(x, y, z).applyMatrix4(m); xs.push(q.x); ys.push(q.y); }
+  const pw = Math.max(...xs) - Math.min(...xs), ph = Math.max(...ys) - Math.min(...ys);
+  const H = Math.max(ph / 0.50, pw / 0.62 / cam.aspect), d = H / 2 / Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) + Math.max(sx, sz) / 2;
+  cam.position.copy(dir).multiplyScalar(d).add(t); ctl.target.copy(t); ctl.update();
+}
+async function load(id) {
+  const m = idx[id], tl = new THREE.TextureLoader();
+  if (m.v === 2) {   // full-look bake: the render's material + light + AgX look are in the texture, shown as is
+    const f = new Float32Array(await (await fetch(`model3d/${id}.bin`)).arrayBuffer()), n = m.n;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(f.slice(0, n * 3), 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(f.slice(n * 3, n * 5), 2));
+    const tex = await tl.loadAsync(`model3d/${id}.jpg`); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = R.capabilities.getMaxAnisotropy();
+    const s = new THREE.Scene(); s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })));
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(m.floorW, m.floorD),
+      new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: await tl.loadAsync(`model3d/${id}_floor.png`), transparent: true, opacity: 0.6, depthWrite: false, toneMapped: false }));
+    fl.rotation.x = -Math.PI / 2; fl.position.y = 0.0005; fl.renderOrder = -1; s.add(fl);
+    return s;
+  }
+  const buf = await (await fetch(`model3d/${id}.bin`)).arrayBuffer(), f = new Float32Array(buf), n = m.n;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(f.slice(0, n * 3), 3));
+  geo.setAttribute('uv1', new THREE.BufferAttribute(f.slice(n * 3, n * 5), 2));
+  geo.computeVertexNormals(); boxUV(geo);
+  { // material tone of the finals: DARK on everything, sides x (1 - SIDE_DARK), faces to the right x (1 - SIDE_DARK_R)
+    const [dk, sd, sdr] = m.tone || [1, 0.1, 0.1], nn = geo.attributes.normal, col = new Float32Array(nn.count * 3);
+    for (let i = 0; i < nn.count; i++) {
+      const ax = Math.abs(nn.getX(i)), ay = nn.getY(i), az = Math.abs(nn.getZ(i)), side = 1 - THREE.MathUtils.smoothstep(ay, 0.30, 0.85);
+      const wr = THREE.MathUtils.smoothstep(ax - az, -0.3, 0.3), f = dk * (1 - side * (sd + (sdr - sd) * wr));
+      col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = f; }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+  const light = await tl.loadAsync(`model3d/${id}_light.jpg`); light.colorSpace = THREE.SRGBColorSpace; light.channel = 1;
+  const mat = new THREE.MeshBasicMaterial({ map: scan, color: new THREE.Color(0.42, 0.42, 0.42), lightMap: light, vertexColors: true, lightMapIntensity: m.lm * 0.185 / 0.2 });
+  const s = new THREE.Scene(); s.add(new THREE.Mesh(geo, mat));
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(m.floorW, m.floorD),
+    new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: await tl.loadAsync(`model3d/${id}_floor.png`), transparent: true, opacity: 0.6, depthWrite: false }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = 0.0005; fl.renderOrder = -1; s.add(fl);
+  return s;
+}
+window.v3d = {
+  async show(id) {
+    if (!R) init(); on = true; fit();
+    if (cur === id) return; cur = id; scene = null;
+    let msg = box.querySelector('.l3'); if (!msg) { msg = document.createElement('div'); msg.className = 'l3'; box.appendChild(msg); }
+    msg.textContent = '3D-model laden…'; msg.style.display = '';
+    if (!idx) idx = await (await fetch('model3d/index.json', { cache:'no-store' })).json();
+    const s = await load(id); if (cur !== id) return;
+    size = idx[id].size; scene = s; home(); msg.style.display = 'none';
+  },
+  hide() { on = false; }
+};
 </script>
 </body>
 </html>

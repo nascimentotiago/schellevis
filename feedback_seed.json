@@ -1,0 +1,18 @@
+[
+ {"id":"mail1","t":"2026-12-10T15:00:00Z","who":"Chantal","scope":"all","tags":["Licht & scherpte","Bovenkant"],
+  "text":"Bij veel tegels ligt de scherpte (bijna) overal op de zijkant en niet op de bovenkant. Daardoor komt de structuur van de bovenkant niet goed tot zijn recht.","status":"open"},
+ {"id":"mail2","t":"2026-12-10T15:00:01Z","who":"Chantal","scope":"cat","cat":"Grasbetontegels","tags":["Zijkant"],
+  "text":"Zijkanten: soms nog te veel gelijk aan de bovenzijde. Ilan, wil jij beoordelen bij bijvoorbeeld Hexagon open, Facet open en Leaf?","status":"open"},
+ {"id":"mail3","t":"2026-12-10T15:00:02Z","who":"Chantal","scope":"product","product":"facet-dicht","tags":["Vorm & maat"],
+  "text":"Formaat aanpassen: de Facet tegel is 59,8 × 59,5 × 10 cm. Let op: het is echt een ruitvorm tegel.","status":"open"},
+ {"id":"mail4","t":"2026-12-10T15:00:03Z","who":"Chantal","scope":"product","product":"te20x20x5","colour":"creme","tags":["Zijkant","Bovenkant"],
+  "text":"Grijs: structuur klopt. Crème niet goed: de zijkant heeft eerder buts-gaatjes (kapot gestoten) dan de Schellevis structuurgaatjes, en de bovenkant heeft vlekjes en bijna geen structuurgaatjes.","status":"open"},
+ {"id":"mail5","t":"2026-12-10T15:00:04Z","who":"Chantal","scope":"product","product":"te60x60x7","colour":"taupe","tags":["Bovenkant"],
+  "text":"Grijs: structuur klopt. Taupe is heel anders, geen Schellevis structuur meer; meer een grove veeg-/spachtelpleisterlaag.","status":"open"},
+ {"id":"mail6","t":"2026-12-10T15:00:05Z","who":"Chantal","scope":"product","product":"gf80x40x5","colour":"carbon","tags":["Bovenkant","Randen"],
+  "text":"Grijs: structuur klopt. Bij antraciet en carbon is de bovenzijde minder mooi: de gaatjes zijn veel grover, soms gemêleerde vlekken in plaats van gaatjes. De linkerhoek bij carbon is erg grof. Kan ook komen doordat de scherpte op de zijkanten ligt.","status":"open"},
+ {"id":"mail7","t":"2026-12-10T15:00:06Z","who":"Chantal","scope":"cat","cat":"Stenen","tags":["Vorm & maat"],
+  "text":"Beslissen hoe we de stenen afbeelden: zoals ze verwerkt worden, of zoals nu? Dikformaten en kleinplaveisel worden anders verwerkt (een halve slag gedraaid), zie de legvoorschriften en de foto's.","status":"open"},
+ {"id":"mail8","t":"2026-12-10T15:00:07Z","who":"Chantal","scope":"product","product":"leaf-open","tags":["Vorm & maat"],
+  "text":"Het onderste vierkante gat lijkt niet vierkant door de balk die diagonaal loopt. Kan het diepteverschil groter? Of wat is jouw advies?","status":"open"}
+]
