@@ -105,8 +105,8 @@
 <div class="wrap">
   <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="now" id="now"></div></header>
   <div class="head">
-    <div><h1>Productbeelden</h1><div class="count" id="count"></div><div class="hint" id="hint"></div></div>
-    <div style="display:flex;gap:10px;align-items:center"><button class="chip marked" id="marked" style="display:none"></button><div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div></div>
+    <div><h1>Productbeelden</h1><div class="count" id="count"></div></div>
+    <div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div>
   </div>
   <div class="bar" id="cats"></div>
   <div class="bar" id="flags"></div>
@@ -129,9 +129,8 @@ let flagged = new Set(JSON.parse(store.get('ov_flagged') || '[]')), markedOnly =
 { const m = decodeURIComponent(location.hash).match(/gemarkeerd=([^&]*)/); if (m) m[1].split(',').filter(Boolean).forEach(x => flagged.add(x)); }
 function saveFlags() { store.set('ov_flagged', JSON.stringify([...flagged]));
   history.replaceState(null, '', flagged.size ? '#gemarkeerd=' + [...flagged].join(',') : location.pathname + location.search); }
-function markedChip() { const b = document.getElementById('marked'), n = products.filter(p => flagged.has(p.id)).length;
-  if (!n) markedOnly = false; b.style.display = n ? '' : 'none'; b.classList.toggle('on', markedOnly);
-  b.innerHTML = `Gemarkeerd<span class="n">${n}</span>`; }
+function markedChip() { const b = document.getElementById('marked'); if (!b) return; const n = products.filter(p => flagged.has(p.id)).length;
+  b.classList.toggle('on', markedOnly); b.innerHTML = `Gemarkeerd<span class="n">${n}</span>`; }
 function toggleFlag(id) { flagged.has(id) ? flagged.delete(id) : flagged.add(id); saveFlags();
   document.querySelectorAll(`figure[data-id="${id}"]`).forEach(f => { f.classList.toggle('flagged', flagged.has(id)); f.querySelector('.flag').classList.toggle('on', flagged.has(id)); });
   if (lb.p && lb.p.id === id) lbFlag(); markedChip(); if (markedOnly) render(); }
@@ -168,7 +167,9 @@ const state = p => [queue, qmac].some(q => q && q.current && q.current.id === p.
 function chips() {
   const cats = [...new Set(products.map(p => p.cat))];
   const n = f => products.filter(f).length;
-  document.getElementById('cats').innerHTML = `<button class="chip ${catSel.size ? '' : 'on'}" data-cat="">Alles<span class="n">${products.length}</span></button>` +
+  const nm = products.filter(p => flagged.has(p.id)).length; if (!nm) markedOnly = false;
+  document.getElementById('cats').innerHTML = `<button class="chip ${catSel.size || markedOnly ? '' : 'on'}" data-cat="">Alles<span class="n">${products.length}</span></button>` +
+    `<button class="chip marked ${markedOnly ? 'on' : ''}" id="marked">Gemarkeerd<span class="n">${nm}</span></button>` +
     cats.map(c => `<button class="chip ${catSel.has(c) ? 'on' : ''}" data-cat="${c}">${c}<span class="n">${n(p => p.cat === c)}</span></button>`).join('');
   const F = [['3d','Met 3D', p => p.has3d], ['no3d','Zonder 3D', p => !p.has3d], ['todo','Te doen', p => state(p) !== 'done'],
              ['rendering','Bezig', p => state(p) === 'rendering'], ['queued','In wachtrij', p => state(p) === 'queued' || (queue && inq(p, queue.queued))], ['done','Klaar', p => state(p) === 'done']];
@@ -197,7 +198,6 @@ function render() {
   chips();
   let list = products.filter(p => (!catSel.size || catSel.has(p.cat)) && [...flagSel].every(k => FLAGS[k](p)) && (!markedOnly || flagged.has(p.id)));
   markedChip();
-  document.getElementById('hint').innerHTML = `${FLAG}Klik op de vlag om een product te markeren voor bespreking`;
   const done = products.filter(p => state(p) === 'done').length;
   document.getElementById('count').textContent = `${list.length} van ${products.length} producten`;
   const g = document.getElementById('grid'); let html = '', last = null;
@@ -209,7 +209,7 @@ document.addEventListener('click', e => {
   const fl = e.target.closest('[data-fl]'); if (fl) { toggleFlag(fl.dataset.fl); return; }
   if (e.target.closest('#marked')) { markedOnly = !markedOnly; render(); return; }
   const c = e.target.closest('[data-cat]'), f = e.target.closest('[data-flag]'), s = e.target.closest('.sw'), k = e.target.closest('#cols button');
-  if (c) { const v = c.dataset.cat; if (!v) catSel.clear(); else catSel.has(v) ? catSel.delete(v) : catSel.add(v); render(); }
+  if (c) { const v = c.dataset.cat; if (!v) { catSel.clear(); markedOnly = false; } else catSel.has(v) ? catSel.delete(v) : catSel.add(v); render(); }
   if (f) { const v = f.dataset.flag; flagSel.has(v) ? flagSel.delete(v) : flagSel.add(v);
            if (v === '3d') flagSel.delete('no3d'); if (v === 'no3d') flagSel.delete('3d'); render(); }
   if (s) { const fig = s.closest('figure'), p = products.find(x => x.id === fig.dataset.id), col = s.dataset.c;
