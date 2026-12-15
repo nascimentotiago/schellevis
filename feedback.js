@@ -242,11 +242,11 @@ panel.addEventListener('change', e => {
 });
 panel.addEventListener('input', e => { if (e.target.dataset.f === 'text') { draft.text = e.target.value; syncAdd(); }
   if (e.target.dataset.f === 'who') LS.set('fb_who', e.target.value.trim()); });
-panel.addEventListener('submit', async e => { e.preventDefault(); const f = e.target, inp = f.querySelector('input'), txt = inp.value.trim(); if (!txt) return;
+panel.addEventListener('submit', async e => { e.preventDefault(); const f = e.target, inp = f.querySelector('input'), btn = f.querySelector('button'), txt = inp.value.trim(); if (!txt || f.dataset.busy) return;   // busy: no double replies (Tiago 2026-12-15)
   let who = LS.get('fb_who', ''); if (!who) { who = (prompt('Je naam?') || '').trim(); if (!who) return; LS.set('fb_who', who); }
-  inp.disabled = true; const it = { id:uid(), who, scope:'reply', reply_to:f.dataset.re, text:txt, status:'open' };
+  f.dataset.busy = '1'; if (btn) btn.disabled = true; inp.disabled = true; const it = { id:uid(), who, scope:'reply', reply_to:f.dataset.re, text:txt, status:'open' };
   try { await api.add(it); mine.add(it.id); LS.set('fb_mine', [...mine]); inp.value = ''; } catch(err) { alert('Reageren mislukt.'); }
-  inp.disabled = false; document.activeElement.blur(); load(); });
+  delete f.dataset.busy; if (btn) btn.disabled = false; inp.disabled = false; document.activeElement.blur(); load(); });
 
 // open the big view on the product / colour / view of a comment
 function goTo(it) { if (!it || !it.product) return; const p = P(it.product); if (!p) return;
