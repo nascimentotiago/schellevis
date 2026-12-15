@@ -251,7 +251,7 @@ function lbShow() {
   document.getElementById('lbi').classList.toggle('is3d', is3); is3 ? window.v3d && v3d.show(p.id) : window.v3d && v3d.hide();
   const img = document.getElementById('lbimg'), box = document.getElementById('lbi');
   const fin = has(p, c, lb.k), alt = fin ? '' : shapes[p.id] ? ' · vorm, nog niet gerenderd' : ' · nog niet gerenderd';
-  img.classList.remove('zoom'); box.classList.remove('zoomed');
+  img.classList.remove('zoom'); img.style.width = ''; box.classList.remove('zoomed');
   if (!is3) img.src = fin ? src(p, c, lb.k) : shapes[p.id] ? `img/shape/${p.id}.jpg` : '';
   img.style.visibility = img.getAttribute('src') ? '' : 'hidden';
   lbFlag(); window.fb && fb.lb(lb);
@@ -259,6 +259,16 @@ function lbShow() {
   document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; });
   document.getElementById('lbsw').innerHTML = p.colors.length > 1 && !is3 ? `<div class="swatches">${p.colors.map(x =>
     `<button class="sw ${x === c ? 'on' : ''}" data-lc="${x}" style="--c:${(COLORS[x] || [x, '#999'])[1]};${has(p, x, 'full') || has(p, x, 'detail') ? '' : 'opacity:.3'}" title="${(COLORS[x] || [x])[0]}"></button>`).join('')}</div>` : '';
+}
+// zoom (Tiago 2026-12-15): click = 2.5x the fitted size around the clicked point, click again = back
+function lbZoom(e) {
+  const img = document.getElementById('lbimg'), box = document.getElementById('lbi');
+  if (img.classList.contains('zoom')) { img.classList.remove('zoom'); img.style.width = ''; box.classList.remove('zoomed'); return; }
+  const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  const w = Math.max(img.naturalWidth, r.width * 2.5);
+  img.classList.add('zoom'); box.classList.add('zoomed'); img.style.width = w + 'px'; img.style.height = 'auto';
+  const b = box.getBoundingClientRect();
+  box.scrollLeft = fx * w - (e.clientX - b.left); box.scrollTop = fy * img.offsetHeight - (e.clientY - b.top);
 }
 function lbFlag() {}   // flags removed (Tiago 2026-12-10)
 function lbOpen(fig) {
@@ -277,7 +287,7 @@ document.getElementById('lb').addEventListener('click', e => {
   if (k && !k.disabled) { lb.k = k.dataset.k; lbShow(); }
   else if (sw) { lb.c = sw.dataset.lc; lbShow(); }
   else if (nav) lbStep(+nav.dataset.d);
-  else if (e.target.id === 'lbimg') { e.target.classList.toggle('zoom'); document.getElementById('lbi').classList.toggle('zoomed'); }
+  else if (e.target.id === 'lbimg') lbZoom(e);
   else if (e.target.closest('#lb3d')) {}
   else if (e.target.id === 'lbx' || e.target.id === 'lbi') lbClose();
   e.stopPropagation();
