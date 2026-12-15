@@ -81,7 +81,7 @@
   .lb-img img { max-width:100%; max-height:100%; object-fit:contain; border-radius:6px; }
   .lb-img img.zoom { max-width:none; max-height:none; cursor:zoom-out; }
   .lb-img.zoomed { overflow:auto; display:block; padding:0; }
-  .lb-img:not(.zoomed) img { cursor:zoom-in; }
+  .lb-img:not(.zoomed) img { cursor:zoom-in; } .lb-img img.isdet { cursor:zoom-out; }
   .lb-nav { position:absolute; top:50%; transform:translateY(-50%); border:0; background:#fff; width:42px; height:42px; border-radius:50%;
             box-shadow:0 1px 3px rgba(0,0,0,.12); font:400 20px/1 Inter, system-ui, sans-serif; cursor:pointer; color:var(--ink); }
   .lb-nav { z-index:2; }
@@ -252,6 +252,7 @@ function lbShow() {
   const img = document.getElementById('lbimg'), box = document.getElementById('lbi');
   const fin = has(p, c, lb.k), alt = fin ? '' : shapes[p.id] ? ' · vorm, nog niet gerenderd' : ' · nog niet gerenderd';
   img.classList.remove('zoom'); img.style.width = ''; box.classList.remove('zoomed');
+  img.classList.toggle('isdet', lb.k === 'detail');
   if (!is3) img.src = fin ? src(p, c, lb.k) : shapes[p.id] ? `img/shape/${p.id}.jpg` : '';
   img.style.visibility = img.getAttribute('src') ? '' : 'hidden';
   lbFlag(); window.fb && fb.lb(lb);
@@ -260,7 +261,7 @@ function lbShow() {
   document.getElementById('lbsw').innerHTML = p.colors.length > 1 && !is3 ? `<div class="swatches">${p.colors.map(x =>
     `<button class="sw ${x === c ? 'on' : ''}" data-lc="${x}" style="--c:${(COLORS[x] || [x, '#999'])[1]};${has(p, x, 'full') || has(p, x, 'detail') ? '' : 'opacity:.3'}" title="${(COLORS[x] || [x])[0]}"></button>`).join('')}</div>` : '';
 }
-// zoom (Tiago 2026-12-15): click = 2.5x the fitted size around the clicked point, click again = back
+// zoom (Tiago 2026-12-15): on the detail, click = 2.5x the fitted size around the clicked point, click again = back
 function lbZoom(e) {
   const img = document.getElementById('lbimg'), box = document.getElementById('lbi');
   if (img.classList.contains('zoom')) { img.classList.remove('zoom'); img.style.width = ''; box.classList.remove('zoomed'); return; }
@@ -287,7 +288,7 @@ document.getElementById('lb').addEventListener('click', e => {
   if (k && !k.disabled) { lb.k = k.dataset.k; lbShow(); }
   else if (sw) { lb.c = sw.dataset.lc; lbShow(); }
   else if (nav) lbStep(+nav.dataset.d);
-  else if (e.target.id === 'lbimg') lbZoom(e);
+  else if (e.target.id === 'lbimg') { const n = lb.k === 'full' ? 'detail' : 'full'; if (has(lb.p, lb.c, n)) { lb.k = n; lbShow(); } }   // Tiago 2026-12-15: click = switch Totaal <-> Detail, no zoom
   else if (e.target.closest('#lb3d')) {}
   else if (e.target.id === 'lbx' || e.target.id === 'lbi') lbClose();
   e.stopPropagation();
