@@ -1,0 +1,160 @@
+{
+ "title": "V5 · feedback ronde 2",
+ "note": "Links de huidige render, rechts V5 met de aanpassingen uit de feedback van 15 december. Wissel met Detail / Totaal; klik op een beeld om het groot te zien.",
+ "groups": [
+  {
+   "id": "T1",
+   "title": "Bovenkant zo scherp als de zijkant",
+   "how": "Bovenkant even scherp als de zijkant: de gaatjes hebben nu een scherpe rand en een ronde bodem. Zijkant ongewijzigd.",
+   "items": [
+    [
+     "te20x20x7",
+     "grijs"
+    ]
+   ]
+  },
+  {
+   "id": "T2",
+   "title": "Stenen plat gelegd",
+   "how": "Dikformaat en kleinplaveisel een kwartslag gedraaid, zoals ze verwerkt worden: de oude zijkant is nu de bovenkant. Bovenkant volgens T1, kleuren met de grijze structuur (T6).",
+   "items": [
+    [
+     "st21x7x8",
+     "grijs"
+    ],
+    [
+     "st21x7x8",
+     "antraciet"
+    ],
+    [
+     "st21x7x8",
+     "carbon"
+    ],
+    [
+     "st21x7x8",
+     "taupe"
+    ],
+    [
+     "st21x7x8",
+     "roodbruin"
+    ],
+    [
+     "st21x7x8",
+     "creme"
+    ],
+    [
+     "st15x5x7",
+     "grijs"
+    ],
+    [
+     "st15x5x7",
+     "antraciet"
+    ]
+   ]
+  },
+  {
+   "id": "T3",
+   "title": "Hexagon + betonklinker met nok: tegelzijkant",
+   "how": "Hexagon en betonklinker met nok krijgen de tegelzijkant: gaatjes vooral bovenin, lager vlakker en geslotener.",
+   "items": [
+    [
+     "hexagon-dicht",
+     "grijs"
+    ],
+    [
+     "hexagon-open",
+     "grijs"
+    ],
+    [
+     "sp-wmn400x100x100",
+     "grijs"
+    ]
+   ]
+  },
+  {
+   "id": "T4",
+   "title": "Leaf: lage balk iets donkerder",
+   "how": "De bovenkant van de lage middenbalk is iets donkerder, zodat hij leest als lager en niet als een afgeschuinde hoek.",
+   "items": [
+    [
+     "leaf-open",
+     "grijs"
+    ],
+    [
+     "leaf-open",
+     "antraciet"
+    ]
+   ]
+  },
+  {
+   "id": "T5 / T5.5",
+   "title": "Facet: tegelzijkant + twee tegels samen",
+   "how": "Zijkant als de tegelzijkant. In het totaalbeeld twee facetten tegen elkaar, zodat de ruitvorm duidelijk is. Het detail blijft één tegel.",
+   "items": [
+    [
+     "facet-dicht",
+     "grijs"
+    ],
+    [
+     "facet-dicht",
+     "antraciet"
+    ]
+   ]
+  },
+  {
+   "id": "T5.5 alt",
+   "title": "Facet: alternatief, twee op een rij (alleen totaal)",
+   "how": "Alternatief: twee facetten op een rij (alleen totaalbeeld).",
+   "items": [
+    [
+     "facet-dicht",
+     "grijs",
+     "facet-dicht-rij"
+    ],
+    [
+     "facet-dicht",
+     "antraciet",
+     "facet-dicht-rij"
+    ]
+   ],
+   "only": "full"
+  },
+  {
+   "id": "T6",
+   "title": "Kleuren met de grijze structuur",
+   "how": "Antraciet en carbon krijgen dezelfde bovenstructuur als grijs; alleen de kleur verschilt. De toon blijft gelijk aan de huidige render.",
+   "items": [
+    [
+     "gf80x40x5",
+     "antraciet"
+    ],
+    [
+     "gf80x40x5",
+     "carbon"
+    ]
+   ]
+  },
+  {
+   "id": "T7",
+   "title": "Te60x60x7 taupe: zelfde aanpak als T6",
+   "how": "Taupe krijgt dezelfde aanpak als T6: grijze structuur, eigen kleur.",
+   "items": [
+    [
+     "te60x60x7",
+     "taupe"
+    ]
+   ]
+  },
+  {
+   "id": "T8",
+   "title": "Chips en zijgaten in verhouding (crème)",
+   "how": "Chips en grote zijgaten in verhouding tot het kleine formaat; de crème bovenkant blijft zoals hij was.",
+   "items": [
+    [
+     "te20x20x5",
+     "creme"
+    ]
+   ]
+  }
+ ]
+}

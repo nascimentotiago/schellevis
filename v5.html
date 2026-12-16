@@ -1,0 +1,37 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V5 · feedback ronde 2</title>
+<style>
+:root{--ink:#282826;--muted:#78786f;--line:rgba(40,40,38,.1);--bg:#f1f1ef}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1500px;margin:0 auto;padding:48px 32px 96px}
+h1{font-size:32px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 24px;max-width:900px;line-height:1.5}
+.bar{position:sticky;top:0;background:#fff;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.bar button,.bar a{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;color:inherit}
+.bar button.on{background:var(--ink);color:#fff}
+.g{border-top:1px solid var(--line);padding:28px 0}.g h2{margin:0;font-size:22px}.g h2 b{margin-right:12px}
+.how{background:var(--bg);border-radius:14px;padding:12px 16px;margin:10px 0 18px;max-width:1000px;font-size:15px;line-height:1.5}
+.row{margin:0 0 26px}.row h3{font-size:15px;margin:0 0 8px;font-weight:600}.row h3 span{color:var(--muted);font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair figure{margin:0}.pair figcaption{font-size:13px;color:var(--muted);margin-bottom:4px}
+.pair img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#f4f6f9}
+.miss{aspect-ratio:4/5;border-radius:8px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;background:#fafafa}
+#big{position:fixed;inset:0;background:rgba(255,255,255,.98);display:none;overflow:auto;z-index:9;cursor:zoom-out}#big img{display:block;margin:auto;max-width:none}
+</style></head><body><div class="wrap" id="app">Laden…</div><div id="big"></div>
+<script>
+const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let kind='detail', D, M=new Set(), P={};
+const img=(src,ok)=>ok?`<img src="${src}?v=${Date.now()%1e6}" loading="lazy">`:`<div class="miss">nog niet gerenderd</div>`;
+function draw(){
+ document.getElementById('app').innerHTML=`<h1>${e(D.title)}</h1><p class="sub">${e(D.note)}</p>
+ <div class="bar"><button data-k="detail" class="${kind=='detail'?'on':''}">Detail</button><button data-k="full" class="${kind=='full'?'on':''}">Totaal</button>
+ ${D.groups.map(g=>`<a href="#${g.id.replace(/\W/g,'')}">${e(g.id)}</a>`).join('')}</div>
+ ${D.groups.filter(g=>!g.only||g.only==kind).map(g=>`<section class="g" id="${g.id.replace(/\W/g,'')}"><h2><b>${e(g.id)}</b>${e(g.title)}</h2><div class="how">${e(g.how)}</div>
+  ${g.items.map(([id,c,alt])=>{const f=`${id}_${c}_${kind}.jpg`,fa=`${alt||id}_${c}_${kind}.jpg`;return `<div class="row"><h3>${e(P[id]||id)} <span>${e(c)} · ${kind=='full'?'totaal':'detail'}</span></h3><div class="pair">
+   <figure><figcaption>Nu</figcaption>${img('img/final/'+f,true)}</figure><figure><figcaption>V5</figcaption>${img('img/v5/'+fa,M.has(fa))}</figure></div></div>`}).join('')}</section>`).join('')}`;
+ document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;draw()});
+ document.querySelectorAll('.pair img').forEach(i=>i.onclick=()=>{const b=document.getElementById('big');b.innerHTML=`<img src="${i.src}">`;b.style.display='block'});
+}
+document.getElementById('big').onclick=function(){this.style.display='none'};
+Promise.all([fetch('v5/v5.json?'+Date.now()).then(r=>r.json()),fetch('v5/manifest.json?'+Date.now()).then(r=>r.ok?r.json():[]).catch(()=>[]),
+ fetch('products.json').then(r=>r.json()).catch(()=>[])]).then(([d,m,p])=>{D=d;M=new Set(m);(Array.isArray(p)?p:p.products||[]).forEach(x=>P[x.id]=x.name+' '+(x.size||''));draw()});
+</script></body></html>
