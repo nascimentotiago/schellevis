@@ -112,13 +112,14 @@
   .hint svg { width:13px; height:13px; stroke:currentColor; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   .empty { grid-column:1 / -1; color:var(--muted); font-size:14px; padding:40px 0; }
   @media (max-width:1300px) { .grid { --cols:4 !important; } }
+  @media (max-width:600px) { .fb-btn .fbt { display:none; } .fb-btn { padding:0; width:40px; height:40px; justify-content:center; border-radius:50%; flex:none; } .fb-btn svg { width:17px; flex:none; margin:0; } }
   @media (max-width:900px) { .grid { --cols:2 !important; gap:20px 14px; } .wrap { padding:32px 16px 64px; } .cols { display:none; } }
 </style>
 <style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued, .chk, .sw svg, .vorm { display:none !important; } #cats { margin-bottom:28px !important; }</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="topr"><div class="now" id="now"></div><button class="chip fb-btn" id="fbopen"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Feedback</button></div></header>
+  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="topr"><div class="now" id="now"></div><button class="chip fb-btn" id="fbopen" aria-label="Feedback"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="fbt">Feedback</span></button></div></header>
   <div class="head">
     <div><h1>Productbeelden</h1><div class="count" id="count"></div></div>
     <div style="display:flex;gap:10px;align-items:center"><div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div></div>
