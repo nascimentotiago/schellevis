@@ -211,7 +211,7 @@ function tile(p) {
       ${p.full ? '' : shapes[p.id] ? `<img class="shape" src="img/shape/${p.id}.jpg" alt=""><span class="vorm" title="Snelle vormweergave, geen eindrender">Vorm</span>` : '<div class="ph">nog niet gerenderd</div>'}
       <img class="full ${p.full ? 'on' : ''}" ${p.full ? `src="${src(p, c0, 'full')}"` : ''} alt="">
       <img class="detail ${p.detail ? 'ok' : ''}" ${p.detail ? `src="${src(p, c0, 'detail')}"` : ''} alt="">
-      <div class="badges"><span style="display:flex"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span>${changed(p) ? '<span class="upd" title="Aangepast na feedback ronde 2">Update</span>' : ''}</span><span class="right">${right}${window.fb && fb.count(p.id) ? `<button class="fbc" data-fbc="${p.id}" title="Opmerkingen over dit product"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>${fb.count(p.id)}</button>` : ''}</span></div>
+      <div class="badges"><span style="display:flex"><span class="b3d ${p.has3d ? '' : 'no'}" title="${p.has3d ? '3D-model in Dash' : 'Geen 3D-model in Dash'}">3D</span>${changed(p) ? '<span class="upd" title="Aangepast na feedback ronde 2">Updated</span>' : ''}</span><span class="right">${right}${window.fb && fb.count(p.id) ? `<button class="fbc" data-fbc="${p.id}" title="Opmerkingen over dit product"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>${fb.count(p.id)}</button>` : ''}</span></div>
       ${sw}</div>
     <figcaption><span class="name">${p.name}</span><span class="meta">${p.size || ''}</span></figcaption></figure>`;
 }
@@ -267,7 +267,7 @@ function lbShow() {
   img.style.visibility = img.getAttribute('src') ? '' : 'hidden';
   lbFlag(); window.fb && fb.lb(lb);
   const nt = !is3 && fin && changes[`${p.id}_${c}_${lb.k}`], nb = document.getElementById('lbnote');
-  nb.hidden = !nt; nb.innerHTML = nt ? `<b>Update · feedback ronde 2</b><ul>${nt.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+  nb.hidden = !nt; nb.innerHTML = nt ? `<b>Updated · feedback ronde 2</b><ul>${nt.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
   document.getElementById('lbt').innerHTML = `${p.name}<span>${p.size || ''} · ${(COLORS[c] || [c])[0]}${alt}</span>`;
   document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; });
   document.getElementById('lbsw').innerHTML = p.colors.length > 1 && !is3 ? `<div class="swatches">${p.colors.map(x =>
