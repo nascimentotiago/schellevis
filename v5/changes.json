@@ -83,19 +83,14 @@
 "Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
 ],
 "facet-dicht_antraciet_full": [
-"Twee facetten tegen elkaar, zodat de ruitvorm duidelijk is.",
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Zelfde soort bovenstructuur als grijs, eigen kleur en eigen patroon.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Nieuw: totaalbeeld met één losse tegel. De twee tegels samen staan nu bij \"Totaal 2\"."
 ],
 "facet-dicht_grijs_detail": [
 "Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
 "Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
 ],
 "facet-dicht_grijs_full": [
-"Twee facetten tegen elkaar, zodat de ruitvorm duidelijk is.",
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Nieuw: totaalbeeld met één losse tegel. De twee tegels samen staan nu bij \"Totaal 2\"."
 ],
 "facet-open_antraciet_detail": [
 "Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
@@ -1376,21 +1371,26 @@
 "Vorm aangepast: één hoek loopt rond af naar de onderkant, alle andere randen scherp (zoals de fabrieksfoto’s)."
 ],
 "st-gw-1-100x20x20_grijs_full": [
-"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+"Vorm: vlakke goot bovenop, iets dieper, en aan beide kopse kanten een halfronde uitsparing, zoals in de Dash-render."
 ],
 "st-gw-2-100x20x20_grijs_full": [
-"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+"Vorm: vlakke goot bovenop, in het midden een rechthoekige opening helemaal door, en aan beide kopse kanten een halfronde uitsparing, zoals in de Dash-render."
 ],
 "st-gw-1-100x20x20_grijs_detail": [
-"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+"Vorm: vlakke goot bovenop, iets dieper, en aan beide kopse kanten een halfronde uitsparing, zoals in de Dash-render."
 ],
 "st-gw-2-100x20x20_grijs_detail": [
-"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+"Vorm: vlakke goot bovenop, in het midden een rechthoekige opening helemaal door, en aan beide kopse kanten een halfronde uitsparing, zoals in de Dash-render."
 ],
 "facet-dicht_grijs_full1": [
-"Nieuw: tweede totaalbeeld met één tegel."
+"Twee facetten tegen elkaar, zodat de ruitvorm duidelijk is.",
+"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
+"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
 ],
 "facet-dicht_antraciet_full1": [
-"Nieuw: tweede totaalbeeld met één tegel."
+"Twee facetten tegen elkaar, zodat de ruitvorm duidelijk is.",
+"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
+"Zelfde soort bovenstructuur als grijs, eigen kleur en eigen patroon.",
+"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
 ]
 }

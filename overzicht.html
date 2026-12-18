@@ -154,7 +154,10 @@ function toggleFlag(id) { flagged.has(id) ? flagged.delete(id) : flagged.add(id)
 // final images: img/final/<id>_<colour>_full.jpg and _detail.jpg (render_final writes them); a product is done when the
 // first colour has both
 // kind 'full1' = a second full shot, rendered under id <id>-1 (Tiago 2026-12-18: facet dicht, single tile next to the pair)
-const src = (p, c, kind) => kind === 'full1' ? `img/final/${p.id}-1_${c}_full.jpg` : `img/final/${p.id}_${c}_${kind}.jpg`;
+// Tiago 2026-12-18: for these products the second full shot (<id>-1) is shown first: Totaal = single facet tile, Totaal 2 = the pair
+const ALT_FIRST = new Set(['facet-dicht']);
+const src = (p, c, kind) => { if (ALT_FIRST.has(p.id) && (kind === 'full' || kind === 'full1')) kind = kind === 'full' ? 'full1' : 'full';
+  return kind === 'full1' ? `img/final/${p.id}-1_${c}_full.jpg` : `img/final/${p.id}_${c}_${kind}.jpg`; };
 // which finished images exist: the local server's folder listing (one request); online a manifest.json in that folder
 let files = new Set();
 // Update (Tiago 2026-12-17): V5 images replaced the finals; v5/changes.json = { '<id>_<colour>_<full|detail>': [what changed] }
