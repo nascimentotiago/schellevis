@@ -696,32 +696,22 @@
 "Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant."
 ],
 "parkwae_antraciet_detail": [
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Zelfde soort bovenstructuur als grijs, eigen kleur en eigen patroon.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Vorm: de verstevigingsbalken binnenin zitten nu hoger, zoals op de foto’s."
 ],
 "parkwae_antraciet_full": [
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Zelfde soort bovenstructuur als grijs, eigen kleur en eigen patroon.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Vorm: de verstevigingsbalken binnenin zitten nu hoger, zoals op de foto’s."
 ],
 "parkwae_grijs_detail": [
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Vorm: de verstevigingsbalken binnenin zitten nu hoger, zoals op de foto’s."
 ],
 "parkwae_grijs_full": [
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Vorm: de verstevigingsbalken binnenin zitten nu hoger, zoals op de foto’s."
 ],
 "parkwae_roodbruin_detail": [
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Zelfde soort bovenstructuur als grijs, eigen kleur en eigen patroon.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Vorm: de verstevigingsbalken binnenin zitten nu hoger, zoals op de foto’s."
 ],
 "parkwae_roodbruin_full": [
-"Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
-"Zelfde soort bovenstructuur als grijs, eigen kleur en eigen patroon.",
-"Rustigere zijkant: gaatjes vooral bovenin, lager vlakker en geslotener."
+"Vorm: de verstevigingsbalken binnenin zitten nu hoger, zoals op de foto’s."
 ],
 "rt0100x8_antraciet_detail": [
 "Bovenkant scherper: gaatjes met een scherpe rand en ronde bodem, even scherp als de zijkant.",
@@ -1384,5 +1374,23 @@
 ],
 "zwh100x100x5_grijs_full": [
 "Vorm aangepast: één hoek loopt rond af naar de onderkant, alle andere randen scherp (zoals de fabrieksfoto’s)."
+],
+"st-gw-1-100x20x20_grijs_full": [
+"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+],
+"st-gw-2-100x20x20_grijs_full": [
+"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+],
+"st-gw-1-100x20x20_grijs_detail": [
+"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+],
+"st-gw-2-100x20x20_grijs_detail": [
+"Vorm: de goot bovenop is nu afgerond, zoals in de Dash-render."
+],
+"facet-dicht_grijs_full1": [
+"Nieuw: tweede totaalbeeld met één tegel."
+],
+"facet-dicht_antraciet_full1": [
+"Nieuw: tweede totaalbeeld met één tegel."
 ]
 }

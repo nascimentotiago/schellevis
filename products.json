@@ -705,10 +705,10 @@
  },
  {
   "id": "facet-dicht",
-  "code": "Tegel facet 60x60x10",
+  "code": "Tegel facet 59,8x59,5x10",
   "cat": "Speciale vormen tegels",
   "name": "Tegel facet",
-  "size": "60×60×10 cm",
+  "size": "59,8×59,5×10 cm",
   "colors": [
    "grijs",
    "antraciet"

@@ -129,7 +129,7 @@
   <main class="grid" id="grid"></main>
 </div>
 <div class="lb" id="lb"><div class="lb-bar"><div class="lb-title" id="lbt"></div>
-  <div class="lb-ctl"><div id="lbsw"></div><div class="cols" id="lbk"><button data-k="full">Totaal</button><button data-k="detail">Detail</button><button data-k="3d">3D</button></div>
+  <div class="lb-ctl"><div id="lbsw"></div><div class="cols" id="lbk"><button data-k="full">Totaal</button><button data-k="full1">Totaal 2</button><button data-k="detail">Detail</button><button data-k="3d">3D</button></div>
   <button class="lbc" id="lbc" title="Opmerking over dit product" aria-label="Opmerking"></button><button class="lb-x" id="lbx" aria-label="Sluiten">&times;</button></div></div>
   <div class="lb-img" id="lbi"><button class="lb-nav prev" data-d="-1" aria-label="Vorige">&#8249;</button><img id="lbimg" alt=""><div id="lb3d"></div><div class="lb-note" id="lbnote" hidden></div><button class="lb-nav next" data-d="1" aria-label="Volgende">&#8250;</button></div></div>
 <script>
@@ -153,7 +153,8 @@ function toggleFlag(id) { flagged.has(id) ? flagged.delete(id) : flagged.add(id)
 
 // final images: img/final/<id>_<colour>_full.jpg and _detail.jpg (render_final writes them); a product is done when the
 // first colour has both
-const src = (p, c, kind) => `img/final/${p.id}_${c}_${kind}.jpg`;
+// kind 'full1' = a second full shot, rendered under id <id>-1 (Tiago 2026-12-18: facet dicht, single tile next to the pair)
+const src = (p, c, kind) => kind === 'full1' ? `img/final/${p.id}-1_${c}_full.jpg` : `img/final/${p.id}_${c}_${kind}.jpg`;
 // which finished images exist: the local server's folder listing (one request); online a manifest.json in that folder
 let files = new Set();
 // Update (Tiago 2026-12-17): V5 images replaced the finals; v5/changes.json = { '<id>_<colour>_<full|detail>': [what changed] }
@@ -270,7 +271,7 @@ function lbShow() {
   const nt = !is3 && fin && changes[`${p.id}_${c}_${lb.k}`], nb = document.getElementById('lbnote');
   nb.hidden = !nt; nb.innerHTML = nt ? `<b>Updated · feedback ronde 2</b><ul>${nt.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
   document.getElementById('lbt').innerHTML = `${p.name}<span>${p.size || ''} · ${(COLORS[c] || [c])[0]}${alt}</span>`;
-  document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; });
+  document.querySelectorAll('#lbk button').forEach(b => { b.classList.toggle('on', b.dataset.k === lb.k); b.disabled = !has(p, c, b.dataset.k); b.style.opacity = b.disabled ? .25 : ''; if (b.dataset.k === 'full1') b.style.display = b.disabled ? 'none' : ''; });
   document.getElementById('lbsw').innerHTML = p.colors.length > 1 && !is3 ? `<div class="swatches">${p.colors.map(x =>
     `<button class="sw ${x === c ? 'on' : ''}" data-lc="${x}" style="--c:${(COLORS[x] || [x, '#999'])[1]};${has(p, x, 'full') || has(p, x, 'detail') ? '' : 'opacity:.3'}" title="${(COLORS[x] || [x])[0]}"></button>`).join('')}</div>` : '';
 }
