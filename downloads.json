@@ -1,0 +1,74 @@
+{
+ "base": "https://github.com/nascimentotiago/schellevis/releases/download/beelden-2026-12/",
+ "png": [
+  {
+   "cat": "Tegels",
+   "file": "Schellevis_PNG_Tegels.zip",
+   "mb": 551
+  },
+  {
+   "cat": "Grootformaat tegels",
+   "file": "Schellevis_PNG_Grootformaat-tegels.zip",
+   "mb": 712
+  },
+  {
+   "cat": "Speciale vormen tegels",
+   "file": "Schellevis_PNG_Speciale-vormen-tegels.zip",
+   "mb": 180
+  },
+  {
+   "cat": "Stenen",
+   "file": "Schellevis_PNG_Stenen.zip",
+   "mb": 134
+  },
+  {
+   "cat": "Grasbetontegels",
+   "file": "Schellevis_PNG_Grasbetontegels.zip",
+   "mb": 185
+  },
+  {
+   "cat": "Grasbetonplaat",
+   "file": "Schellevis_PNG_Grasbetonplaat.zip",
+   "mb": 232
+  },
+  {
+   "cat": "Opsluitingen",
+   "file": "Schellevis_PNG_Opsluitingen.zip",
+   "mb": 320
+  },
+  {
+   "cat": "Traptreden",
+   "file": "Schellevis_PNG_Traptreden.zip",
+   "mb": 452
+  },
+  {
+   "cat": "Stapelelementen",
+   "file": "Schellevis_PNG_Stapelelementen.zip",
+   "mb": 153
+  },
+  {
+   "cat": "Betonbiels",
+   "file": "Schellevis_PNG_Betonbiels.zip",
+   "mb": 37
+  },
+  {
+   "cat": "Zwembadranden",
+   "file": "Schellevis_PNG_Zwembadranden.zip",
+   "mb": 248
+  },
+  {
+   "cat": "Zitelementen",
+   "file": "Schellevis_PNG_Zitelementen.zip",
+   "mb": 400
+  },
+  {
+   "cat": "Studio Wae",
+   "file": "Schellevis_PNG_Studio-Wae.zip",
+   "mb": 170
+  }
+ ],
+ "glb": {
+  "file": "Schellevis_3D_GLB.zip",
+  "mb": 349
+ }
+}

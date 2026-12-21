@@ -13,6 +13,16 @@
   .wrap { max-width:1680px; margin:0 auto; padding:56px 48px 96px; }
   .top { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:48px; }
   .logo { display:block; height:40px; width:auto; }
+  .dl { position:relative; display:flex; gap:8px; } .dl[hidden] { display:none; }
+  .chip.dlb { font-size:15px; padding:13px 18px; display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); }
+  .dlb svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .dlm { position:absolute; top:calc(100% + 8px); left:0; z-index:50; background:#fff; border-radius:12px; padding:6px; min-width:280px;
+    box-shadow:0 10px 30px rgba(0,0,0,.14), 0 0 0 1px rgba(40,40,38,.06); }
+  .dlm a { display:flex; justify-content:space-between; gap:16px; padding:10px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font:500 14px/1.2 Inter, system-ui, sans-serif; }
+  .dlm a:hover { background:rgba(40,40,38,.06); } .dlm a i { font-style:normal; color:#8a8a86; font-weight:400; }
+  .dlm .dlh { padding:8px 12px 6px; font:400 12px/1.3 Inter, system-ui, sans-serif; color:#8a8a86; }
+  .dlb[hidden] { display:none !important; }
+  @media (max-width:600px) { .dlb span { display:none; } .chip.dlb { padding:0; width:40px; height:40px; justify-content:center; border-radius:50%; } .dlm { left:auto; right:0; } }
   .topr { display:flex; align-items:center; gap:20px; min-width:0; }
   .chip.fb-btn { font-size:15px; padding:13px 20px; gap:9px; } .chip.fb-btn svg { width:17px; height:17px; }
   .now { display:flex; align-items:center; gap:10px; min-width:0; text-align:right; line-height:1.4; font-size:13px; color:var(--muted); min-height:32px; }
@@ -119,7 +129,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="topr"><div class="now" id="now"></div><button class="chip fb-btn" id="fbopen" aria-label="Feedback"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="fbt">Feedback</span></button></div></header>
+  <header class="top"><img class="logo" src="img/schellevis_logo.png" alt="Schellevis"><div class="topr"><div class="now" id="now"></div><div class="dl" id="dl" hidden><button class="chip dlb" id="dlpng" aria-haspopup="true" aria-label="Beelden downloaden (PNG)"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7l3.5 3.5L11.5 7M3 13.5h10"/></svg><span>Beelden (PNG)</span></button><a class="chip dlb" id="dlglb" download aria-label="3D-modellen downloaden (GLB)"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7l3.5 3.5L11.5 7M3 13.5h10"/></svg><span>3D-modellen (GLB)</span></a><div class="dlm" id="dlm" hidden></div></div><button class="chip fb-btn" id="fbopen" aria-label="Feedback"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span class="fbt">Feedback</span></button></div></header>
   <div class="head">
     <div><h1>Productbeelden</h1><div class="count" id="count"></div></div>
     <div style="display:flex;gap:10px;align-items:center"><div class="cols" id="cols"><button data-c="4">4</button><button data-c="5" class="on">5</button><button data-c="6">6</button></div></div>
@@ -353,6 +363,20 @@ async function poll() {
 })();
 </script>
 
+<script>
+// Download buttons (Tiago 2026-12-21): full-size PNG per category + all 3D models as GLB, files on a GitHub Release (downloads.json)
+fetch('downloads.json', { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.png || !d.png.length) return;
+  const box = document.getElementById('dl'), menu = document.getElementById('dlm'), glb = document.getElementById('dlglb');
+  const mb = m => m >= 1024 ? (m / 1024).toFixed(1).replace('.', ',') + ' GB' : m + ' MB';
+  menu.innerHTML = '<div class="dlh">Volledige resolutie (3200×4000), alle kleuren, per categorie</div>' +
+    d.png.map(c => `<a href="${d.base}${c.file}" download>${c.cat}<i>${mb(c.mb)}</i></a>`).join('');
+  if (d.glb) { glb.href = d.base + d.glb.file; glb.title = `Alle 3D-modellen (grijs), ${mb(d.glb.mb)}`; } else glb.hidden = true;
+  box.hidden = false;
+  document.getElementById('dlpng').onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.hidden = true; });
+});
+</script>
 <script src="feedback_config.js"></script>
 <script src="feedback.js"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -403,15 +427,44 @@ function home() {   // same view as the full render (az 30, el 18); outline fill
   const H = Math.max(ph / 0.50, pw / 0.62 / cam.aspect), d = H / 2 / Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) + Math.max(sx, sz) / 2;
   cam.position.copy(dir).multiplyScalar(d).add(t); ctl.target.copy(t); ctl.update();
 }
+// v3 (Tiago 2026-12-21, approved 3dtest.html): + relief map and hole mask, lit live by a key light that turns with the camera
+const reliefMat = (map, nmap, pmap) => new THREE.ShaderMaterial({
+  uniforms: { map: { value: map }, nmap: { value: nmap }, pmap: { value: pmap }, k: { value: 2.7 }, tx: { value: 1 / map.image.width } },
+  vertexShader: `varying vec2 vUv; varying vec3 vP; void main(){ vUv=uv; vec4 p=modelViewMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*p; }`,
+  fragmentShader: `uniform sampler2D map, nmap, pmap; uniform float k, tx; varying vec2 vUv; varying vec3 vP;
+  void main(){
+    vec3 dp1=dFdx(vP), dp2=dFdy(vP); vec2 du1=dFdx(vUv), du2=dFdy(vUv);
+    vec3 Ng=normalize(cross(dp1,dp2));
+    vec3 a=cross(dp2,Ng), b=cross(Ng,dp1); vec3 T=a*du1.x+b*du2.x, B=a*du1.y+b*du2.y;
+    float s=inversesqrt(max(dot(T,T),dot(B,B)));
+    vec3 tn=texture2D(nmap,vUv).xyz*2.-1.; tn.xy*=k;
+    vec3 N=normalize(mat3(T*s,B*s,Ng)*tn);
+    vec3 L=normalize(vec3(-0.55,0.75,0.45));
+    float d=max(dot(N,L),0.)-max(dot(Ng,L),0.);
+    vec3 c=texture2D(map,vUv).rgb;
+    float f=clamp(1.+0.5*d,0.85,1.15);
+    vec2 lt=vec2(dot(L,normalize(T)),dot(L,normalize(B)));
+    vec2 o=lt*(5.*tx);
+    float p0=texture2D(pmap,vUv).r, pl=texture2D(pmap,vUv+o).r, pa=texture2D(pmap,vUv-o).r;
+    float sh=p0*(1.-pl), li=p0*(1.-pa);
+    float hk=clamp(k/1.5,0.,1.);
+    vec3 col=c*f*(1.-0.55*hk*sh)+vec3(0.10*hk*li);
+    gl_FragColor=vec4(max(col,vec3(0.12)),1.);
+  }` });
 async function load(id) {
   const m = idx[id], tl = new THREE.TextureLoader();
-  if (m.v === 2) {   // full-look bake: the render's material + light + AgX look are in the texture, shown as is
+  if (m.v === 2 || m.v === 3) {   // full-look bake: the render's material + light + AgX look are in the texture, shown as is
     const f = new Float32Array(await (await fetch(`model3d/${id}.bin`)).arrayBuffer()), n = m.n;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(f.slice(0, n * 3), 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(f.slice(n * 3, n * 5), 2));
-    const tex = await tl.loadAsync(`model3d/${id}.jpg`); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = R.capabilities.getMaxAnisotropy();
-    const s = new THREE.Scene(); s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })));
+    const tex = await tl.loadAsync(`model3d/${id}.jpg`); tex.anisotropy = R.capabilities.getMaxAnisotropy();
+    let mat;
+    if (m.v === 3) {   // shader: raw sRGB values in = out
+      const ld = async u => { const t = await tl.loadAsync(u); t.anisotropy = R.capabilities.getMaxAnisotropy(); return t; };
+      mat = reliefMat(tex, await ld(`model3d/${id}_n.jpg`), await ld(`model3d/${id}_p.png`));
+    } else { tex.colorSpace = THREE.SRGBColorSpace; mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); }
+    const s = new THREE.Scene(); s.add(new THREE.Mesh(geo, mat));
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(m.floorW, m.floorD),
       new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: await tl.loadAsync(`model3d/${id}_floor.png`), transparent: true, opacity: 0.6, depthWrite: false, toneMapped: false }));
     fl.rotation.x = -Math.PI / 2; fl.position.y = 0.0005; fl.renderOrder = -1; s.add(fl);
