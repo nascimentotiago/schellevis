@@ -126,7 +126,7 @@
   @media (max-width:600px) { .fb-btn .fbt { display:none; } .fb-btn { padding:0; width:40px; height:40px; justify-content:center; border-radius:50%; flex:none; } .fb-btn svg { width:17px; flex:none; margin:0; } }
   @media (max-width:900px) { .grid { --cols:2 !important; gap:20px 14px; } .wrap { padding:32px 16px 64px; } .cols { display:none; } }
 </style>
-<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued, .chk, .sw svg, .vorm { display:none !important; } #cats { margin-bottom:28px !important; }</style>
+<style>/* client copy: internal labels hidden */ #flags, #now, .b3d, .rendering, .queued, .chk, .sw svg, .vorm, #fbopen, .fbf, .fbc, .lbc, .upd, #lbnote { display:none !important; } #cats { margin-bottom:28px !important; }</style>
 </head>
 <body>
 <div class="wrap">
@@ -383,8 +383,6 @@ fetch('downloads.json', { cache:'no-store' }).then(r => r.ok ? r.json() : null).
   document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.hidden = true; });
 });
 </script>
-<script src="feedback_config.js"></script>
-<script src="feedback.js"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script type="module">
